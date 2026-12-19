@@ -1,0 +1,69 @@
+.sample:is([data-site=velo],[data-site=mesa],[data-site=mar],[data-site=casa]){--button:var(--hero);--cta:var(--ink)}
+.sample[data-site=adv]{--button:#e3c7a1;--cta:#191d19}
+.sample[data-site=forma]{--button:#19171477;--cta:white}
+@media(max-width:380px){.slide .sample .slogan{left:8%;width:84%}.slide .sample .top{left:8%;width:84%}}
+/* Cada miniatura é uma composição vetorial que mantém as proporções da tela original. */
+.sample{position:relative;display:block;width:100%;height:100%;overflow:hidden;isolation:isolate;container-type:inline-size;text-align:left;font-weight:400;line-height:1.3;background:var(--base);pointer-events:none;user-select:none}
+.sample .visual,.sample .visual>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
+.sample .visual{overflow:hidden;z-index:-1}
+.sample:not(.split) .visual:after{content:"";position:absolute;inset:0;background:var(--shade)}
+.sample .visual video{opacity:0;transition:opacity .4s}
+.sample .visual video.playing{opacity:1}
+.sample .top{display:flex;align-items:center;justify-content:space-between;gap:3cqw;position:absolute;left:5.4%;width:89.2%;height:14%;top:1.2%}
+.sample .logotype{font-size:calc(var(--brand-size) * 1cqw)}
+.sample .links,.sample .utility,.sample .links b{display:flex;align-items:center}
+.sample .links{gap:3.3cqw;font-size:1.34cqw;letter-spacing:-.03em}
+.sample .utility{gap:1.7cqw}
+.sample .utility svg{width:2cqw;height:2cqw}
+.sample .links b{font-weight:400}
+.sample .slogan{position:absolute;top:54%;transform:translateY(-50%);left:5.4%;width:88%;display:flex;align-items:flex-start;flex-direction:column;gap:2cqw}
+.sample .display{display:block;font-size:calc(var(--display)*1cqw)}
+.sample .mini-tag{font:700 1.11cqw/1.35 Inter,sans-serif;letter-spacing:.16em}
+.sample .cover-btn{border-radius:var(--radius);background:var(--button);color:var(--cta);font:700 1.27cqw/1.25 Inter,sans-serif;letter-spacing:-.02em;text-align:center;display:inline-flex;align-items:center;justify-content:center;padding:1.37cqw 2.5cqw;min-height:4.7cqw;margin-top:1cqw}
+.sample .tiny-desc{font-size:1.66cqw;max-width:34cqw;line-height:1.4;letter-spacing:-.028em}
+.sample .mini-bottom{position:absolute;display:flex;left:5.4%;right:5.4%;bottom:5.3%;align-items:center;gap:.8cqw}
+.sample .mini-bottom i{height:.26cqw;width:2.8cqw;border-radius:10px;background:currentColor;opacity:.39}
+.sample .mini-bottom i:first-child{opacity:1}
+.sample .mini-bottom b{margin-left:auto;display:grid;place-items:center;outline:solid .11cqw #ffffffa8;width:3.4cqw;aspect-ratio:1;border-radius:50%}
+.sample .mini-bottom b+b{margin-left:.25cqw}
+.sample .mini-bottom svg{width:1.7cqw;height:1.7cqw}
+.sample.split .visual{left:52%;width:48%;top:16%;height:84%}
+.sample.split .slogan{width:47%;top:56%}
+.sample.split .links{margin-left:auto}
+.sample.split .mini-bottom,.sample[data-site=pele] .mini-bottom{display:none}
+.sample.split .utility,.sample[data-site=pele] .utility{padding:.95cqw 1.9cqw;background:var(--button);color:var(--cta);border-radius:var(--radius);font-size:1.22cqw;font-weight:700}
+.sample[data-site=odont] .visual{border-radius:40% 40% 2% 2%;left:53%;width:41.6%;height:78%}
+.sample[data-site=solar] .visual{border-radius:12cqw 0 0}
+.sample[data-site=curso] .visual{border-radius:2cqw 2cqw 2cqw 10cqw;width:43%;height:77%}
+.sample[data-site=loft] .visual{left:51%;width:49%}
+.sample[data-site=curso] .mini-tag{color:var(--button)}
+.sample[data-site=velo] .links{text-transform:uppercase;font-size:1.05cqw;letter-spacing:.09em;font-weight:700}
+.sample[data-site=velo] .slogan,.sample[data-site=barber] .slogan{top:53%;gap:1.9cqw}
+.sample[data-site=velo] .cover-btn{margin-top:1.8cqw}
+.sample[data-site=forma] .slogan{top:57%}
+.sample:is([data-site=mar],[data-site=casa]) .slogan{left:0;width:100%;text-align:center;align-items:center;top:52%}
+.sample[data-site=mar] .tiny-desc{font-size:1.9cqw}
+.sample[data-site=casa] .mini-bottom,.sample[data-site=casa] .cover-btn{display:none}
+.sample[data-site=casa] .slogan{top:45%}
+.sample .search-home{display:flex;align-items:center;justify-content:space-between;position:absolute;bottom:10%;left:17%;width:66%;padding:1.2cqw 1.5cqw 1.2cqw 3cqw;border-radius:1cqw;font-size:1.4cqw;color:var(--ink);background:white}
+.sample .search-home strong{background:var(--ink);border-radius:.6cqw;padding:1.3cqw 2.3cqw;color:white}
+.sample[data-site=adv] .display{font-size:5.6cqw}
+.sample[data-site=pele] .visual img,.sample[data-site=pele] .visual video{object-position:53% center}
+.grid-item:hover .visual img{transform:scale(1.045)}
+.grid-item .visual img{transition:transform .8s cubic-bezier(.25,.85,.3,1)}
+@media(max-width:640px){
+ .slide .top{top:2%;height:12%}
+ .slide .logotype{font-size:calc(var(--brand-size)*1.45cqw)}
+ .slide .links,.slide .mini-bottom,.slide .mini-bottom~*{display:none}
+ .slide .utility svg{width:4cqw;height:4cqw}
+ .slide .utility{font-size:2.3cqw!important;gap:2.5cqw}
+ .slide .sample .display{font-size:calc(var(--display)*1.12cqw)}
+ .slide .sample.split .display{font-size:calc(var(--display)*1.02cqw)}
+ .slide .sample .slogan{gap:3cqw}
+ .slide .sample .mini-tag{font-size:1.8cqw;max-width:46cqw}
+ .slide .sample .tiny-desc{font-size:2.5cqw;max-width:42cqw}
+ .slide .sample .cover-btn{min-height:7.5cqw;padding:1.8cqw 3.5cqw;font-size:2.15cqw}
+ .slide .sample[data-site=velo] .visual>*{object-position:76% center}
+ .slide .sample[data-site=adv] .display{max-width:55cqw}
+ .slide .sample[data-site=casa] .search-home{bottom:14%;left:7%;width:86%;font-size:2.1cqw;padding:1.5cqw 2.5cqw}
+}
