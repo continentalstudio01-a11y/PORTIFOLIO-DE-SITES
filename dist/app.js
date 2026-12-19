@@ -1,6 +1,4 @@
 'use strict';
-// O portfólio começa vazio; os projetos serão adicionados individualmente.
-projects.splice(0);
 const stage=$('.stage'),deck=$('#deck'),reel=$('.reel'),grid=$('#grid');
 const demo=$('#demo'),quote=$('#quote'),form=$('#quote form'),modeButtons=list('.modes button');
 const pause=$('#pause'),total=projects.length,cycle=i=>(i%total+total)%total;
@@ -46,7 +44,6 @@ const timer=$('#pause circle').animate([{strokeDashoffset:1},{strokeDashoffset:0
 timer.pause();
 timer.onfinish=()=>choose(current+1);
 function sync(){
- if(!total)return;
  const running=!paused&&visible&&!drag&&!document.hidden&&!demo.open&&!quote.open;
  pause.setAttribute('aria-label',paused?'Reproduzir apresentação':'Pausar apresentação');
  pause.title=pause.getAttribute('aria-label');
@@ -126,7 +123,7 @@ $('#destaques').addEventListener('keydown',e=>{
  if(e.target.closest('.slide'))slides[current].focus({preventScroll:true});
  if(e.target.closest('.thumb'))thumbs[current].focus({preventScroll:true});
 });
-if(total)choose(0);
+choose(0);
 const search=$('.search input');
 let category='all';
 function filter(){
