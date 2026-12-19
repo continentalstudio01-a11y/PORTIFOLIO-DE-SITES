@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portfólio de sites profissionais | Continental MKT</title>
-<meta name="description" content="Conheça 12 estilos de site da Continental MKT. Teste lojas virtuais, sites de serviços, páginas de venda e portfólios no celular e no computador.">
+<meta name="description" content="Conheça os projetos de sites profissionais da Continental MKT.">
 <meta name="theme-color" content="#fafafa"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23202831%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2227%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ECM%3C%2Ftext%3E%3C%2Fsvg%3E">
-<link rel="preload" as="image" href="media/velo.webp" fetchpriority="high">
+
 <link rel="preload" as="font" type="font/woff" href="media/DMSans_700Bold.woff" crossorigin>
 <link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="preview-modelos.css"><link rel="stylesheet" href="motion-rework.css">
 <script defer src="catalogo.js"></script><script defer src="identidade.js"></script>
 <script defer src="app.js"></script><script defer src="media/motion-15.0.3.js"></script>
+<style>.is-empty[hidden]{display:none!important}.empty-intro{margin:3rem auto 1rem;text-align:center;max-width:38rem;padding:2rem 1rem}.empty-intro p{font-size:1rem;line-height:1.6}.empty-list{padding:1.5rem 0 3rem;font-size:1rem;line-height:1.6}</style>
 </head>
 <body id="inicio">
 <header class="mast"><div class="wrap bar">
@@ -21,25 +22,26 @@
 <main>
  <section id="destaques" aria-label="Sites em destaque" aria-roledescription="carrossel">
   <div class="lead"><h1>Portfólio de <em>sites</em><i>.</i></h1>
-  <p>Explore os modelos e descubra qual estilo combina com a sua marca.</p></div>
-  <div class="stage">
+  <p>Projetos de sites criados para apresentar marcas e negócios.</p></div>
+  <div class="empty-intro"><p>Estamos preparando novos projetos para você conhecer.</p></div>
+  <div class="stage is-empty" hidden>
     <div id="deck"></div>
     <button class="round prev" data-icon="back" aria-label="Projeto anterior"></button>
     <button class="round next" data-icon="next" aria-label="Próximo projeto"></button>
   </div>
-  <div class="legend">
+  <div class="legend is-empty" hidden>
     <div class="info"><h2 id="title"></h2><span id="subtitle"></span></div>
     <button id="pause" class="round" aria-label="Pausar apresentação"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="1"></circle></svg><span></span></button>
     <button class="pill" id="open"><span data-icon="view"></span>Ver site</button>
   </div>
-  <div class="reel" aria-label="Escolher modelo em destaque" role="group"></div>
+  <div class="reel is-empty" hidden aria-label="Escolher modelo em destaque" role="group"></div>
   <noscript>Ative o JavaScript para navegar pelos sites e testar os modelos. Para falar com a Continental, escreva para continentalmkt01@gmail.com.</noscript>
  </section>
  <section id="portfolio" class="wrap">
-  <div class="heading"><h2>Todos os projetos<sup id="amount">12</sup></h2>
-   <label class="search"><span class="sr">Buscar projeto</span><span data-icon="search"></span><input type="search" placeholder="Buscar estilo ou segmento" autocomplete="off"></label>
+  <div class="heading"><h2>Todos os projetos<sup id="amount">0</sup></h2>
+   <label class="search is-empty" hidden><span class="sr">Buscar projeto</span><span data-icon="search"></span><input type="search" placeholder="Buscar estilo ou segmento" autocomplete="off"></label>
   </div>
-  <div id="filters" role="group" aria-label="Filtrar projetos">
+  <div id="filters" class="is-empty" hidden role="group" aria-label="Filtrar projetos">
    <button data-kind="all" aria-pressed="true">Todos</button>
    <button data-kind="lojas" aria-pressed="false">Lojas e catálogos</button>
    <button data-kind="servicos" aria-pressed="false">Serviços</button>
@@ -47,21 +49,21 @@
    <button data-kind="institucional" aria-pressed="false">Institucionais</button>
   </div>
   <div id="grid"></div><p class="sr" role="status" id="found"></p>
-  <div id="empty" hidden><p>Nenhum projeto com esses filtros.</p><button>Limpar busca e filtros</button></div>
-  <p class="notice">As marcas, os serviços e os preços das demonstrações são ilustrativos.</p>
+  <div id="empty" class="empty-list"><p>Novos projetos serão adicionados em breve.</p><button class="is-empty" hidden>Limpar busca e filtros</button></div>
+  <p class="notice is-empty" hidden>As marcas, os serviços e os preços das demonstrações são ilustrativos.</p>
  </section>
  <section id="processo"><div class="wrap duo">
   <div data-reveal><h2>Como criamos<br> o <em>seu site.</em></h2>
-    <details name="etapa" open><summary>Escolha uma referência</summary><p>Abra o site que mais combina com o seu negócio e toque em “Quero um site assim”. A referência já vai no seu pedido de orçamento.</p></details>
+    <details name="etapa" open><summary>Escolha uma referência</summary><p>Conte sobre o seu negócio e suas ideias para receber uma proposta de site.</p></details>
     <details name="etapa"><summary>Personalizamos cada página</summary><p>Com a sua marca, suas fotos e seus textos, montamos o caminho que seu cliente vai percorrer até pedir um orçamento, agendar ou comprar.</p></details>
     <details name="etapa"><summary>Você testa antes da publicação</summary><p>Enviamos uma prévia para você conferir os detalhes no celular e no computador. Fazemos os ajustes combinados e publicamos o site com a sua aprovação.</p></details>
   </div>
-  <button class="device-demo" aria-label="Explorar projeto em destaque"><span class="laptop"></span><span class="handset"></span></button>
+  <button class="device-demo is-empty" hidden aria-label="Explorar projeto em destaque"><span class="laptop"></span><span class="handset"></span></button>
  </div></section>
  <section id="duvidas" class="wrap duo">
   <h2 data-reveal>Dúvidas<br> <em>frequentes.</em></h2>
   <div data-reveal>
-   <details><summary>Quanto custa criar um site?</summary><p>O valor e o prazo dependem da quantidade de páginas e das funções que você precisa. Escolha uma referência e conte um pouco sobre a sua empresa para receber uma proposta.</p></details>
+   <details><summary>Quanto custa criar um site?</summary><p>O valor e o prazo dependem da quantidade de páginas e das funções que você precisa. Conte um pouco sobre a sua empresa para receber uma proposta.</p></details>
    <details><summary>Posso combinar elementos de vários modelos?</summary><p>Sim. Escolha o modelo principal e, nos detalhes do orçamento, indique o que gostou nos outros. Podemos combinar, por exemplo, a galeria de um site com o agendamento de outro.</p></details>
    <details><summary>Como vejo a versão de celular?</summary><p>Abra qualquer modelo no seu telefone. Em telas maiores, use o ícone de celular na barra da demonstração para comparar os dois formatos.</p></details>
    <details><summary>Posso receber pedidos pelo WhatsApp?</summary><p>Sim. Podemos configurar o botão para abrir uma conversa com a sua equipe e incluir o produto ou serviço que o cliente escolheu.</p></details>
