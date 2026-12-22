@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "",
-  "buildCommand": "echo Static portfolio is ready",
+  "buildCommand": "node tools/unpack-projects.cjs",
   "outputDirectory": "dist"
 }

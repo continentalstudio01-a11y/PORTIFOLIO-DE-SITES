@@ -1,0 +1,28 @@
+/* Vitrine autoral — prévias reais dos próprios microsites, executadas localmente. */
+.real-portfolio{padding:clamp(74px,9vw,140px) 0;overflow:hidden;background:#f5f5f3;color:#161616}
+.real-portfolio .real-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--pad,5vw);max-width:1700px;margin:0 auto 30px}
+.real-portfolio h2{font-size:clamp(2.5rem,5.4vw,5.7rem);letter-spacing:-.065em;line-height:.98;margin:0 0 16px;font-weight:700}
+.real-portfolio h2 em{font-style:normal;color:#e52b24}
+.real-portfolio p{margin:0;line-height:1.5;color:#555;font-size:clamp(.9rem,1.15vw,1.1rem)}
+.real-nav{display:flex;gap:9px;align-items:center;flex:none}
+.real-nav button{width:46px;height:46px;border:1px solid #c7c7c7;background:white;color:#1b1b1b;border-radius:50%;cursor:pointer;font-size:23px;display:grid;place-items:center}
+.real-nav button:hover,.real-nav button:focus-visible{background:#171717;color:white;border-color:#171717}
+.real-track{display:flex;gap:16px;padding:8px var(--pad,5vw) 25px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#bbb transparent;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad,5vw);touch-action:pan-x pan-y;align-items:stretch}
+.real-card{flex:0 0 clamp(275px,30vw,436px);min-width:0;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;border-radius:19px;background:#fff;border:1px solid #e4e4e1;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.real-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px #14141414}
+.real-preview{display:block;position:relative;aspect-ratio:0.68;background:var(--project-tone,#e6e3de);overflow:hidden;isolation:isolate}
+.real-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--ink,#fff);padding:20px}
+.real-placeholder strong{font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.05em}
+.real-placeholder small{font-size:.8rem;opacity:.75;margin-top:8px}
+.real-preview iframe{display:block;position:absolute;left:0;top:0;width:1280px;height:1882px;transform:scale(var(--preview-scale,.25));transform-origin:top left;border:0;pointer-events:none;opacity:0;transition:opacity .35s;background:white}
+.real-preview.loaded iframe{opacity:1}
+.real-card-meta{padding:16px 18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:93px}
+.real-card-meta h3{font-size:1.08rem;line-height:1.2;margin:0 0 5px;letter-spacing:-.03em}
+.real-card-meta span{font-size:.84rem;color:#646464}
+.real-open{background:#171717;color:white;text-decoration:none;padding:10px 14px;font-size:.8rem;font-weight:700;border-radius:100px;white-space:nowrap}
+.real-open:hover,.real-open:focus-visible{background:#e52b24;color:white}
+.real-caption{max-width:1700px;margin:0 auto!important;padding:0 var(--pad,5vw);font-size:.82rem!important}
+.real-track.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.real-track:focus-visible{outline:2px solid #e52b24;outline-offset:-2px}
+@media(max-width:700px){.real-portfolio .real-head{align-items:flex-start;flex-direction:column;margin-bottom:18px}.real-track{gap:12px}.real-card{flex-basis:min(80vw,360px)}.real-nav button{width:41px;height:41px}.real-card-meta{padding:14px}.real-portfolio h2{font-size:2.7rem}}
+@media(prefers-reduced-motion:reduce){.real-card,.real-preview iframe{transition:none}.real-card:hover{transform:none}}
