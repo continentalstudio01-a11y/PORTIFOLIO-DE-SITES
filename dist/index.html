@@ -11,6 +11,45 @@
 <script defer src="catalogo.js"></script><script defer src="identidade.js"></script>
 <script defer src="referencias.js"></script><script defer src="media/motion-15.0.3.js"></script>
 <style>.slide video,.project-visual video{display:block;width:100%;height:100%;object-fit:cover;background:#ededed}.device-ref{width:100%;height:100%;object-fit:cover;border-radius:inherit}.slide[hidden],.grid-item[hidden]{display:none!important}.ref-modal{background:#151517!important;color:#fff;display:flex;flex-direction:column;padding:0}.ref-modal:not([open]){display:none}.ref-modal .ref-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem}.ref-modal h2{font-size:clamp(1.25rem,2vw,1.8rem)}.ref-modal .close{color:#111}.ref-modal .ref-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 1.5rem 1.5rem}.ref-modal video{max-width:100%;max-height:100%;width:min(1300px,100%);background:#000}.ref-modal .ref-actions{padding:0 1.5rem 1.2rem;text-align:center}.ref-modal .ref-actions .pill{background:#fff;color:#111}.ref-modal .ref-note{font-size:.85rem;color:#ddd;margin-top:.7rem}@media(max-width:600px){.ref-modal .ref-header{padding:1rem}.ref-modal .ref-body{padding:.5rem}.ref-modal .ref-actions{padding:0 .8rem 1rem}}</style>
+<style>
+/* Conexões de tecnologia para o portfólio Continental MKT. */
+#tecnologias{background:#101012;color:#fff;overflow:hidden}
+#tecnologias .tech-inner{padding-block:clamp(5rem,8vw,8rem)}
+.tech-copy{text-align:center;max-width:760px;margin:auto}
+.tech-eyebrow{display:inline-block;color:#fb5a50;font-size:.72rem;font-weight:700;letter-spacing:.16em;margin-bottom:1.2rem}
+#tecnologias h2{font-size:clamp(2.5rem,5.7vw,5.1rem);line-height:1.05;letter-spacing:-.065em}
+#tecnologias h2 em{color:#f2685e}
+.tech-copy p{color:#aeafb5;max-width:38rem;margin:1.4rem auto 0;font-size:clamp(.98rem,1.2vw,1.12rem);line-height:1.65}
+.tech-diagram{position:relative;isolation:isolate;max-width:1050px;min-height:450px;margin:2rem auto 0;display:grid;place-items:center}
+.tech-diagram::before{content:"";position:absolute;inset:5% 12%;background:radial-gradient(ellipse,#e6302620,transparent 65%);pointer-events:none}
+.tech-beams{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.tech-path{fill:none;stroke:#ffffff26;stroke-width:1.2}
+.tech-pulse{fill:none;stroke:#f05b50;stroke-width:2;stroke-linecap:round;stroke-dasharray:14 86;animation:tech-flow 4s linear infinite;filter:drop-shadow(0 0 4px #ff564e)}
+.tech-center{position:relative;z-index:1;width:138px;height:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffffff24;border-radius:35px;background:#202023;box-shadow:0 16px 60px #0009,0 0 55px #f13a2515}
+.tech-center>span{font:700 2rem/1 DM,Arial,sans-serif;color:#ff5b50;letter-spacing:-.08em}
+.tech-center strong{margin-top:.65rem;font:700 .74rem/1 Inter,Arial,sans-serif;letter-spacing:-.04em}
+.tech-center small{font-size:.48rem;vertical-align:top;margin-left:.18rem}
+.tech-list{list-style:none;margin:0;padding:0;position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;pointer-events:none}
+.tech-node{display:flex;align-items:center;gap:.65rem;background:#1c1c1f;border:1px solid #ffffff1c;padding:.62rem .85rem .62rem .62rem;border-radius:1rem;box-shadow:0 9px 25px #0005;white-space:nowrap;font-size:.82rem;font-weight:700}
+.tech-node:nth-child(5){grid-column:3;grid-row:2}.tech-node:nth-child(6){grid-column:1;grid-row:3}.tech-node:nth-child(7){grid-column:2;grid-row:3}.tech-node:nth-child(8){grid-column:3;grid-row:3}.tech-node:nth-child(9){grid-column:3;grid-row:2;transform:translateY(63px)}
+.tech-symbol{width:34px;height:34px;display:grid;place-items:center;background:#303033;border-radius:10px;color:#ff8178;font-size:.85rem;font-weight:700}
+.tech-note{text-align:center;color:#929298;font-size:.8rem;margin:0}
+@keyframes tech-flow{to{stroke-dashoffset:-100}}
+@media(max-width:680px){#tecnologias .tech-inner{padding-block:4.5rem}.tech-diagram{min-height:460px;margin-top:1rem}.tech-center{width:92px;height:92px;border-radius:24px}.tech-center>span{font-size:1.5rem}.tech-center strong{font-size:.58rem}.tech-node{flex-direction:column;gap:.25rem;padding:.4rem .35rem;background:#1b1b1e;border-radius:.8rem;font-size:.65rem;min-width:70px}.tech-symbol{width:29px;height:29px;border-radius:8px}.tech-node:nth-child(9){transform:translateY(65px)}.tech-copy p{max-width:31ch}.tech-note{max-width:30ch;margin:auto}}
+@media(prefers-reduced-motion:reduce){.tech-pulse{animation:none;stroke-dasharray:none;opacity:.35;filter:none}}
+
+/* Scroll Based Velocity inspired by Componentry, Harsh Jadhav, MIT: https://github.com/harshjdhv/componentry/blob/main/LICENSE */
+.velocity-banner{background:#ed0810;color:#fff;overflow:hidden;padding:clamp(2rem,5vw,4.5rem) 0;isolation:isolate}
+.velocity-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.velocity-line{width:100%;overflow:hidden;white-space:nowrap;line-height:1.08}
+.velocity-track{display:flex;width:max-content;will-change:transform}
+.velocity-unit{flex:none;display:block;padding-right:.42em;font-family:DM,Arial,sans-serif;font-weight:700;font-size:clamp(2.9rem,7.2vw,7.5rem);letter-spacing:-.06em}
+.velocity-unit i{font:normal .62em Arial,sans-serif;color:#ffb5a9;padding:0 .16em;vertical-align:13%}
+.velocity-outline{color:transparent;-webkit-text-stroke:1.3px #fff;margin-top:.12em}
+.velocity-outline .velocity-unit i{-webkit-text-stroke:0;color:white}
+@media(prefers-reduced-motion:reduce){.velocity-track{will-change:auto;transform:none!important}}
+
+</style>
 </head>
 <body id="inicio">
 <header class="mast"><div class="wrap bar">
@@ -59,6 +98,32 @@
   </div>
   <button class="device-demo" aria-label="Explorar projeto em destaque"><span class="laptop"></span><span class="handset"></span></button>
  </div></section>
+ <section class="velocity-banner" aria-label="Sites que conectam marcas e pessoas">
+  <p class="velocity-accessible">Sites que conectam marcas e pessoas. Ideias que ganham movimento.</p>
+  <div class="velocity-line" data-direction="-1" aria-hidden="true"><div class="velocity-track"><span class="velocity-unit">SITES QUE CONECTAM <i>✳</i> MARCAS E PESSOAS <i>✳</i></span></div></div>
+  <div class="velocity-line velocity-outline" data-direction="1" aria-hidden="true"><div class="velocity-track"><span class="velocity-unit">IDEIAS QUE GANHAM MOVIMENTO <i>✳</i> CONTINENTAL MKT <i>✳</i></span></div></div>
+ </section>
+ <section id="tecnologias" aria-labelledby="tech-title">
+  <div class="tech-inner wrap">
+   <div class="tech-copy"><span class="tech-eyebrow">TECNOLOGIA + CRIATIVIDADE</span><h2 id="tech-title">Ideias conectadas.<br><em>Resultados reais.</em></h2><p>Unimos inteligência artificial, design e tecnologia para criar experiências digitais pensadas para o seu negócio.</p></div>
+   <div class="tech-diagram" aria-label="Ferramentas e tecnologias usadas na criação dos projetos">
+    <svg class="tech-beams" aria-hidden="true"></svg>
+    <div class="tech-center"><span>CM</span><strong>Continental<small>MKT</small></strong></div>
+    <ul class="tech-list">
+     <li class="tech-node"><span class="tech-symbol">G</span><span>Grok</span></li>
+     <li class="tech-node"><span class="tech-symbol">✳</span><span>ChatGPT</span></li>
+     <li class="tech-node"><span class="tech-symbol">▲</span><span>Vercel</span></li>
+     <li class="tech-node"><span class="tech-symbol">⚡</span><span>Supabase</span></li>
+     <li class="tech-node"><span class="tech-symbol">A</span><span>Antigravity</span></li>
+     <li class="tech-node"><span class="tech-symbol">VS</span><span>Visual Studio</span></li>
+     <li class="tech-node"><span class="tech-symbol">#</span><span>CSS</span></li>
+     <li class="tech-node"><span class="tech-symbol">&lt;/&gt;</span><span>HTML</span></li>
+     <li class="tech-node"><span class="tech-symbol">JS</span><span>JavaScript</span></li>
+    </ul>
+   </div>
+   <p class="tech-note">As ferramentas são escolhidas conforme a necessidade de cada projeto.</p>
+  </div>
+ </section>
  <section id="duvidas" class="wrap duo">
   <h2 data-reveal>Dúvidas<br> <em>frequentes.</em></h2>
   <div data-reveal>
@@ -84,4 +149,87 @@
 <p id="instruction" role="status">Revise a mensagem no WhatsApp antes de enviar.</p>
 <div class="fallback"><a href="mailto:continentalmkt01@gmail.com">continentalmkt01@gmail.com</a><button type="button" id="copy">Copiar pedido</button></div>
 </form></dialog>
+<script>
+/* Animated paths inspired by Magic UI Animated Beam, MIT license. */
+(() => {
+  const diagram = document.querySelector('.tech-diagram');
+  if (!diagram) return;
+  const svg = diagram.querySelector('.tech-beams');
+  const center = diagram.querySelector('.tech-center');
+  const nodes = [...diagram.querySelectorAll('.tech-node')];
+  const ns = 'http://www.w3.org/2000/svg';
+  const draw = () => {
+    const bounds = diagram.getBoundingClientRect();
+    const origin = center.getBoundingClientRect();
+    const x = origin.left - bounds.left + origin.width / 2;
+    const y = origin.top - bounds.top + origin.height / 2;
+    svg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+    svg.replaceChildren();
+    nodes.forEach((node, index) => {
+      const rect = node.getBoundingClientRect();
+      const endX = rect.left - bounds.left + rect.width / 2;
+      const endY = rect.top - bounds.top + rect.height / 2;
+      const d = `M ${x} ${y} Q ${x} ${endY} ${endX} ${endY}`;
+      for (const type of ['tech-path', 'tech-pulse']) {
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', type);
+        path.setAttribute('pathLength', '100');
+        if (type === 'tech-pulse') path.style.animationDelay = `${-index * .42}s`;
+        svg.append(path);
+      }
+    });
+  };
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(draw);
+    observer.observe(diagram);
+    nodes.forEach(node => observer.observe(node));
+  } else window.addEventListener('resize', draw);
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+
+/* Adapted from Scroll Based Velocity, Componentry by Harsh Jadhav, MIT license. */
+(() => {
+  const banner = document.querySelector('.velocity-banner');
+  if (!banner) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const lines = [...banner.querySelectorAll('.velocity-line')].map(line => ({
+    track: line.querySelector('.velocity-track'), unit: line.querySelector('.velocity-unit'), direction: Number(line.dataset.direction), x: 0, width: 0
+  }));
+  let lastScroll = window.scrollY, speed = 0, previous = 0, frame = 0, visible = false;
+  function layout() {
+    lines.forEach(item => {
+      item.track.querySelectorAll('[data-clone]').forEach(node => node.remove());
+      item.width = item.unit.getBoundingClientRect().width;
+      if (!item.width) return;
+      const count = Math.max(2, Math.ceil(window.innerWidth / item.width) + 2);
+      for (let i = 0; i < count; i++) {
+        const clone = item.unit.cloneNode(true); clone.dataset.clone = ''; item.track.append(clone);
+      }
+      item.x = ((item.x % item.width) + item.width) % item.width;
+      item.track.style.transform = `translate3d(${-item.x}px,0,0)`;
+    });
+  }
+  function tick(time) {
+    if (!visible || reduce.matches || document.hidden) { frame = 0; previous = 0; return; }
+    const delta = Math.min((time - (previous || time)) / 1000, .05); previous = time;
+    speed *= Math.exp(-delta * 4);
+    lines.forEach(item => {
+      if (!item.width) return;
+      item.x = ((item.x + (item.direction * 32 + speed * .18) * delta) % item.width + item.width) % item.width;
+      item.track.style.transform = `translate3d(${-item.x}px,0,0)`;
+    });
+    frame = requestAnimationFrame(tick);
+  }
+  function start() { if (!frame && visible && !reduce.matches && !document.hidden) frame = requestAnimationFrame(tick); }
+  window.addEventListener('scroll', () => { const now = window.scrollY; speed = Math.max(-1400, Math.min(1400, speed + (now - lastScroll) * 9)); lastScroll = now; start(); }, {passive:true});
+  window.addEventListener('resize', layout, {passive:true});
+  document.addEventListener('visibilitychange', start);
+  reduce.addEventListener('change', () => { if (reduce.matches) { lines.forEach(item => item.track.style.transform = ''); } else { layout(); start(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; start(); }).observe(banner); else { visible = true; start(); }
+  layout(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+})();
+
+</script>
 </body></html>
