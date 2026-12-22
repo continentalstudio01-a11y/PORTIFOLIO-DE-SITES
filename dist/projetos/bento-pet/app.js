@@ -1,5 +1,6 @@
 'use strict';
 document.documentElement.classList.add('js');
+const previewMode=new URLSearchParams(location.search).has('preview');if(previewMode)document.documentElement.classList.add('preview');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.classList.toggle('shown',e.isIntersecting);e.target.classList.toggle('in-view',e.isIntersecting)}),{threshold:.12});
@@ -22,7 +23,7 @@ function cards(data,clone=false){return data.map(p=>'<article class="product"'+(
 function measure(){const a=track.querySelector('.product');if(!a){loop=0;view.classList.add('no-loop');return}const old=loop;stride=a.offsetWidth+parseFloat(getComputedStyle(track).gap);loop=stride*filtered.length;view.classList.toggle('no-loop',!canLoop());if(!canLoop())phase=nav=0;else if(old)phase=mod(phase,loop);track.style.transform='translate3d('+(-phase)+'px,0,0)';sync()}
 function render(){filtered=items.filter(p=>(category==='todos'||p.category===category)&&((p.name+' '+p.kind).toLowerCase().includes(query)));phase=nav=0;track.innerHTML=cards(filtered)+(filtered.length>1?cards(filtered,true):'');$('.empty').hidden=filtered.length>0;view.hidden=!filtered.length;measure();sync()}
 function canLoop(){return filtered.length>1&&loop>view.clientWidth+1}
-function sync(){let run=visible&&!document.hidden&&!reduced.matches&&canLoop()&&(!hover&&!touch&&!drag&&!focus||Math.abs(nav)>1);if(run&&!frame){last=0;frame=requestAnimationFrame(tick)}else if(!run&&frame){cancelAnimationFrame(frame);frame=0}}
+function sync(){let run=!previewMode&&visible&&!document.hidden&&!reduced.matches&&canLoop()&&(!hover&&!touch&&!drag&&!focus||Math.abs(nav)>1);if(run&&!frame){last=0;frame=requestAnimationFrame(tick)}else if(!run&&frame){cancelAnimationFrame(frame);frame=0}}
 function paint(){if(loop)phase=mod(phase,loop);track.style.transform='translate3d('+(-phase)+'px,0,0)'}
 function tick(now){frame=0;const dt=last?Math.min(.04,(now-last)/1000):0;last=now;if(Math.abs(nav)>1){const step=nav*Math.min(1,dt*8);phase+=step;nav-=step}else if(!hover&&!touch&&!drag&&!focus){nav=0;phase+=dt*25}paint();sync()}
 function advance(dir){if(!canLoop())return;if(reduced.matches){phase+=dir*stride;paint()}else{nav+=dir*stride;sync()}}
