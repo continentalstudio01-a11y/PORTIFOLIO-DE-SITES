@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fafafa"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23202831%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2227%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ECM%3C%2Ftext%3E%3C%2Fsvg%3E">
 
 <link rel="preload" as="font" type="font/woff" href="media/DMSans_700Bold.woff" crossorigin>
-<link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="preview-modelos.css"><link rel="stylesheet" href="motion-rework.css"><link rel="stylesheet" href="projetos-reais.css"><script defer src="projetos-reais.js"></script>
+<link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="preview-modelos.css"><link rel="stylesheet" href="motion-rework.css"><link rel="stylesheet" href="projetos-reais.css?v=3"><script defer src="projetos-reais.js?v=3"></script>
 <script defer src="catalogo.js"></script><script defer src="identidade.js"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{
 'use strict';
@@ -25,14 +25,15 @@ const refs=[
 ];
 const path=p=>'media/referencias/'+p.file, deck=$('#deck'),reel=$('.reel'),grid=$('#grid'),quote=$('#quote'),form=$('#quote form'),reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 list('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));menuSetup($('.hamburger'),$('#nav'));
-let current=0,playing=!reducedMotion.matches,heroTimer=null,startX=null;
+const mobileLite=matchMedia('(max-width: 800px), (pointer: coarse)');
+let current=0,playing=!reducedMotion.matches,heroTimer=null,startX=null,heroVisible=false;
 const slides=[],thumbs=[],cards=[];
 const normalize=s=>s.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function playback(video,src){if(video.dataset.src!==src){video.src=src;video.dataset.src=src}video.play().catch(()=>{})}
-function resetTimer(){stopTimer();if(playing&&!quote.open&&!document.hidden)heroTimer=setInterval(()=>choose(current+1),7000)}
+function playback(video,src){if(mobileLite.matches||reducedMotion.matches||document.hidden)return;if(video.dataset.src!==src){video.src=src;video.dataset.src=src}video.play().catch(()=>{})}
+function resetTimer(){stopTimer();if(playing&&heroVisible&&!quote.open&&!document.hidden)heroTimer=setInterval(()=>choose(current+1),7000)}
 function stopTimer(){if(heroTimer)clearInterval(heroTimer);heroTimer=null}
-function choose(n){current=(n+refs.length)%refs.length;slides.forEach((s,i)=>{let d=(i-current+refs.length)%refs.length;if(d>refs.length/2)d-=refs.length;s.dataset.at=d;s.hidden=Math.abs(d)>1;s.setAttribute('aria-hidden',String(d!==0));let v=s.querySelector('video');if(d===0&&playing)playback(v,path(refs[i])+'.mp4');else {v.pause();v.removeAttribute('src');delete v.dataset.src;v.load()}thumbs[i].setAttribute('aria-pressed',String(d===0))});const p=refs[current];$('#title').textContent=p.name;$('#subtitle').textContent=p.sector;$('.laptop').innerHTML='<img class="device-ref" alt="" src="'+path(p)+'.webp">';$('.handset').innerHTML='<img class="device-ref" alt="" src="'+path(p)+'.webp">';resetTimer()}
-refs.forEach((p,i)=>{let s=document.createElement('div');s.className='slide';s.innerHTML='<video muted playsinline loop preload="none" poster="'+path(p)+'.webp" aria-hidden="true"></video>';deck.append(s);slides.push(s);let t=document.createElement('button');t.className='thumb';t.setAttribute('aria-label','Mostrar '+p.name+' · '+p.sector);t.innerHTML='<img src="'+path(p)+'.webp" alt="" loading="lazy">';t.onclick=()=>choose(i);reel.append(t);thumbs.push(t);let c=document.createElement('div');c.className='grid-item';c.innerHTML='<span class="project-visual"><video muted playsinline loop preload="none" poster="'+path(p)+'.webp" aria-hidden="true"></video></span><span class="grid-name"><span><b>'+p.name+'</b><small>'+p.sector+'</small></span></span>';let v=c.querySelector('video');c.onpointerenter=()=>{if(!reducedMotion.matches)playback(v,path(p)+'.mp4')};c.onpointerleave=()=>{v.pause();v.removeAttribute('src');delete v.dataset.src;v.load()};grid.append(c);cards.push(c);form.referencia.add(new Option(p.name+' · '+p.sector,p.file))});
+function choose(n){current=(n+refs.length)%refs.length;slides.forEach((s,i)=>{let d=(i-current+refs.length)%refs.length;if(d>refs.length/2)d-=refs.length;s.dataset.at=d;s.hidden=Math.abs(d)>1;s.setAttribute('aria-hidden',String(d!==0));let v=s.querySelector('video');if(d===0&&playing&&heroVisible)playback(v,path(refs[i])+'.mp4');else if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');delete v.dataset.src;v.load()}thumbs[i].setAttribute('aria-pressed',String(d===0))});const p=refs[current];$('#title').textContent=p.name;$('#subtitle').textContent=p.sector;$('.laptop').innerHTML='<img class="device-ref" alt="" src="'+path(p)+'.webp">';$('.handset').innerHTML='<img class="device-ref" alt="" src="'+path(p)+'.webp">';resetTimer()}
+refs.forEach((p,i)=>{let s=document.createElement('div');s.className='slide';s.innerHTML='<video muted playsinline loop preload="none" poster="'+path(p)+'.webp" aria-hidden="true"></video>';deck.append(s);slides.push(s);let t=document.createElement('button');t.className='thumb';t.setAttribute('aria-label','Mostrar '+p.name+' · '+p.sector);t.innerHTML='<img src="'+path(p)+'.webp" alt="" loading="lazy">';t.onclick=()=>choose(i);reel.append(t);thumbs.push(t);let c=document.createElement('div');c.className='grid-item';c.innerHTML='<span class="project-visual"><video muted playsinline loop preload="none" poster="'+path(p)+'.webp" aria-hidden="true"></video></span><span class="grid-name"><span><b>'+p.name+'</b><small>'+p.sector+'</small></span></span>';let v=c.querySelector('video');c.onpointerenter=()=>{if(!reducedMotion.matches)playback(v,path(p)+'.mp4')};c.onpointerleave=()=>{if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');delete v.dataset.src;v.load()}};grid.append(c);cards.push(c);form.referencia.add(new Option(p.name+' · '+p.sector,p.file))});
 $('.prev').onclick=()=>choose(current-1);$('.next').onclick=()=>choose(current+1);
 deck.addEventListener('pointerdown',e=>startX=e.clientX);deck.addEventListener('pointerup',e=>{if(startX!==null&&Math.abs(e.clientX-startX)>60){choose(current+(e.clientX<startX?1:-1));startX=null}});
 let category='all';const search=$('.search input');function filter(){let count=0,q=normalize(search.value.trim());refs.forEach((p,i)=>{let visible=(category==='all'||category===p.kind)&&normalize(p.name+' '+p.sector).includes(q);cards[i].hidden=!visible;if(visible)count++});$('#amount').textContent=count;$('#found').textContent=count+(count===1?' referência':' referências');$('#empty').hidden=count>0;list('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===category)))}list('#filters button').forEach(b=>b.onclick=()=>{category=b.dataset.kind;filter()});search.oninput=filter;$('#empty button').onclick=()=>{category='all';search.value='';filter();search.focus()};
@@ -40,7 +41,10 @@ function openQuote(model){if(model)form.referencia.value=model.file;form.empresa
 list('[data-quote]').forEach(b=>b.onclick=()=>openQuote());$('#quote .close').onclick=()=>quote.close();quote.onclose=resetTimer;
 function message(){let p=refs.find(x=>x.file===form.referencia.value);return ['Olá, Continental! Gostaria de um orçamento para um site.','Minha empresa é '+form.empresa.value.trim()+'.','Objetivo — '+form.objetivo.value,p?'Referência visual — '+p.name+' ('+p.sector+')':'',form.detalhes.value.trim()].filter(Boolean).join('\n')}
 function valid(){form.empresa.setCustomValidity(form.empresa.value.trim()?'':'Informe o nome da empresa.');return form.reportValidity()}form.oninput=()=>form.empresa.setCustomValidity('');form.onsubmit=e=>{e.preventDefault();if(!valid())return;window.open('https://wa.me/5588997057623?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer');$('#instruction').textContent='Se o WhatsApp não abrir, copie o pedido e envie pelo e-mail abaixo.'};$('#copy').onclick=async()=>{if(!valid())return;try{await navigator.clipboard.writeText(message());$('#copy').textContent='Pedido copiado'}catch{let field=document.createElement('textarea');field.readOnly=true;field.value=message();field.rows=6;field.setAttribute('aria-label','Texto do pedido');form.append(field);field.select();$('#instruction').textContent='Copie o texto selecionado e envie pelo canal de sua preferência.'}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimer();else resetTimer()});choose(0);filter();
+function suspendVideos(){document.querySelectorAll('#deck video,#grid video').forEach(v=>{if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');delete v.dataset.src;v.load()}})}
+new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;if(heroVisible)choose(current);else{stopTimer();suspendVideos()}},{threshold:0}).observe(deck);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopTimer();suspendVideos()}else if(heroVisible)choose(current)});
+mobileLite.addEventListener('change',()=>{suspendVideos();if(heroVisible)choose(current)});choose(0);filter();
 
 },{once:true});</script><script defer src="media/motion-15.0.3.js"></script>
 <style>.slide video,.project-visual video{display:block;width:100%;height:100%;object-fit:cover;background:#ededed}.device-ref{width:100%;height:100%;object-fit:cover;border-radius:inherit}.slide[hidden],.grid-item[hidden]{display:none!important}.ref-modal{background:#151517!important;color:#fff;display:flex;flex-direction:column;padding:0}.ref-modal:not([open]){display:none}.ref-modal .ref-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem}.ref-modal h2{font-size:clamp(1.25rem,2vw,1.8rem)}.ref-modal .close{color:#111}.ref-modal .ref-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 1.5rem 1.5rem}.ref-modal video{max-width:100%;max-height:100%;width:min(1300px,100%);background:#000}.ref-modal .ref-actions{padding:0 1.5rem 1.2rem;text-align:center}.ref-modal .ref-actions .pill{background:#fff;color:#111}.ref-modal .ref-note{font-size:.85rem;color:#ddd;margin-top:.7rem}@media(max-width:600px){.ref-modal .ref-header{padding:1rem}.ref-modal .ref-body{padding:.5rem}.ref-modal .ref-actions{padding:0 .8rem 1rem}}</style>
@@ -112,7 +116,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
 @media(prefers-reduced-motion:reduce){.cm-glow-layer,.cm-social,.cm-social svg{transition:none!important}.cm-social:hover .cm-social-icon,.cm-social:focus-visible .cm-social-icon{transform:none}.cm-social:hover .cm-social-arrow,.cm-social:focus-visible .cm-social-arrow{transform:translateY(250%)}}
 
 </style>
-</head>
+<style>@media(max-width:800px),(pointer:coarse){.tech-pulse{animation:none!important;filter:none!important;stroke-dasharray:none;opacity:.25}.slide,.grid-item{filter:none!important}.kinetic-word{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}</style></head>
 <body id="inicio">
 <header class="mast"><div class="wrap bar">
  <a class="brand" href="#inicio" aria-label="Continental MKT, início">Continental MKT</a>
@@ -136,7 +140,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
   <noscript>Ative o JavaScript para navegar pelos sites e testar os modelos. Para falar com a Continental, escreva para continentalmkt01@gmail.com.</noscript>
  </section>
  <section id="projetos-reais" class="real-portfolio" aria-labelledby="real-title">
-  <div class="real-head"><div><h2 id="real-title">Projetos <em>desenvolvidos.</em></h2><p>10 experiências digitais da Continental MKT. Veja as páginas em movimento e explore cada site.</p></div><div class="real-nav" role="group" aria-label="Controles do carrossel"><button type="button" data-real-prev aria-label="Projeto anterior">‹</button><button type="button" data-real-next aria-label="Próximo projeto">›</button></div></div>
+  <div class="real-head"><div><h2 id="real-title">Projetos <em>desenvolvidos.</em></h2><p>10 experiências digitais da Continental MKT. Prévia animada dos projetos e acesso aos sites completos.</p></div><div class="real-nav" role="group" aria-label="Controles do carrossel"><button type="button" data-real-prev aria-label="Projeto anterior">‹</button><button type="button" data-real-next aria-label="Próximo projeto">›</button></div></div>
   <div class="real-track" tabindex="0" role="region" aria-label="Carrossel de projetos autorais. Use as setas do teclado para navegar e espaço para pausar."></div>
   <p class="real-caption">Arraste para explorar. Passe o cursor ou mantenha o dedo sobre a vitrine para interromper o movimento temporariamente. Projetos demonstrativos.</p>
  </section>
@@ -305,7 +309,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
    https://github.com/harshjdhv/componentry/blob/main/LICENSE */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  if (reduced.matches || matchMedia('(max-width: 800px), (pointer: coarse)').matches || !('IntersectionObserver' in window)) return;
   const selector = 'h1,h2,h3,p,summary,nav a,footer a,footer span,button,label,.tech-node,.tech-center,.tech-eyebrow,.info span,.grid-name,.current strong,.current small';
   const exclude = 'script,style,svg,textarea,select,option,input,[contenteditable],.velocity-banner,.sr,.sr-only,[role="status"],[aria-live],.kinetic-phrase';
   const watcher = new IntersectionObserver(entries => {
@@ -367,6 +371,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  if (!finePointer.matches) return;
   let current = null, x = 0, y = 0, targetX = 0, targetY = 0, vx = 0, vy = 0, frame = 0, last = 0;
   function prepare(button) {
     if (!(button instanceof HTMLButtonElement) || button.querySelector(':scope > .cm-glow-layer')) return;
