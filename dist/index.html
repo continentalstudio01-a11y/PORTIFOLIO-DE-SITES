@@ -62,6 +62,23 @@
 @media (prefers-reduced-motion: reduce) {.kinetic-word {opacity:1;transform:none;filter:none;animation:none!important}}
 
 </style>
+<style>
+/* Cursor Edge Glow e Social Icon Buttons: MicroKit, Henrique Barone, MIT.
+   https://github.com/henriquegpb/microkit/blob/main/LICENSE */
+.cm-glow-layer{position:absolute;inset:-2px;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .22s ease;background:radial-gradient(100px 75px at var(--glow-x,50%) var(--glow-y,50%),rgba(255,111,86,.85),rgba(237,8,16,.45) 35%,transparent 75%) border-box;border:2px solid transparent;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+button.cm-glow-active>.cm-glow-layer,button:focus-visible>.cm-glow-layer{opacity:1}
+button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
+.cm-socials{display:flex;align-items:center;gap:10px}
+.cm-social{--social-color:#222;position:relative;display:grid;place-items:center;width:42px;height:42px;flex:none;color:#29292c;border:1px solid #d6d6da;border-radius:50%;overflow:hidden;transition:border-color .22s,box-shadow .22s,color .22s,background .22s}
+.cm-social svg{width:19px;height:19px;transition:transform .32s cubic-bezier(.22,1,.36,1);grid-area:1/1}
+.cm-social .cm-social-arrow{transform:translateY(250%);color:var(--social-color)}
+.cm-social:hover,.cm-social:focus-visible{color:var(--social-color);border-color:var(--social-color);box-shadow:0 0 16px color-mix(in srgb,var(--social-color) 38%,transparent)}
+.cm-social:hover .cm-social-icon,.cm-social:focus-visible .cm-social-icon{transform:translateY(-250%)}
+.cm-social:hover .cm-social-arrow,.cm-social:focus-visible .cm-social-arrow{transform:translateY(0)}
+.cm-social.cm-neighbor{background:color-mix(in srgb,var(--neighbor-color) 9%,white);border-color:color-mix(in srgb,var(--neighbor-color) 50%,#ddd)}
+@media(prefers-reduced-motion:reduce){.cm-glow-layer,.cm-social,.cm-social svg{transition:none!important}.cm-social:hover .cm-social-icon,.cm-social:focus-visible .cm-social-icon{transform:none}.cm-social:hover .cm-social-arrow,.cm-social:focus-visible .cm-social-arrow{transform:translateY(250%)}}
+
+</style>
 </head>
 <body id="inicio">
 <header class="mast"><div class="wrap bar">
@@ -148,7 +165,10 @@
  </section>
  <section class="contact"><h2>Vamos criar <em>seu site?</em></h2><button class="pill" data-quote><span data-icon="whatsapp"></span>Solicitar orçamento</button></section>
 </main>
-<footer class="wrap"><a class="brand" href="#inicio">Continental MKT</a><span>© 2026 Continental MKT</span><a href="#inicio">Voltar ao início</a></footer>
+<footer class="wrap"><a class="brand" href="#inicio">Continental MKT</a><span>© 2026 Continental MKT</span><a href="#inicio">Voltar ao início</a><div class="cm-socials" role="group" aria-label="Redes e contatos da Continental MKT">
+<a class="cm-social" style="--social-color:#168e48" href="https://wa.me/5588997057623" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Continental MKT no WhatsApp" title="WhatsApp"><svg class="cm-social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.4 11.8a8.3 8.3 0 0 1-12.3 7.3L4 20l.9-4a8.3 8.3 0 1 1 15.5-4.2Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 8.1c.2-.3.4-.3.6-.3h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .5.3.5.7 1 1.1 1.4.5.5 1 .9 1.7 1.2.2.1.4.1.5-.1l.7-.8c.1-.2.3-.2.5-.1l1.5.7c.3.1.4.2.4.4s-.1 1-.5 1.3c-.4.4-1 .6-1.6.5-.6-.1-2.2-.6-3.9-2.2-1.3-1.2-2.2-2.7-2.4-3.5-.2-.8 0-1.5.6-2Z" fill="currentColor"/></svg><svg class="cm-social-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="cm-social" style="--social-color:#252529" href="https://github.com/continentalstudio01-a11y" target="_blank" rel="noopener noreferrer" aria-label="Ver o GitHub da Continental Studio" title="GitHub"><svg class="cm-social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.5v-1.9c-2.78.62-3.36-1.2-3.36-1.2-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .08 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.43.2 2.48.1 2.74.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.06.36.32.68.94.68 1.89v2.8c0 .28.18.6.69.5A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg><svg class="cm-social-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div></footer>
 <dialog id="demo" class="ref-modal" aria-labelledby="reference-title"><div class="ref-header"><div><small>Referência em vídeo</small><h2 id="reference-title"></h2></div><button class="round close" aria-label="Fechar vídeo">✕</button></div><div class="ref-body"><video id="reference-video" controls playsinline preload="metadata"></video></div><div class="ref-actions"><button class="pill" id="similar">Quero um site inspirado neste estilo</button><p class="ref-note">Vídeo de referência de terceiros; apresentado para inspiração.</p></div></dialog>
 <dialog id="quote" aria-labelledby="qtitle"><button class="round close" aria-label="Fechar orçamento" data-icon="close"></button>
 <h2 id="qtitle">Pedir <em>orçamento.</em></h2>
@@ -303,6 +323,58 @@
   reduced.addEventListener('change', event => {
     if (event.matches) { watcher.disconnect(); mutations.disconnect(); document.querySelectorAll('.kinetic-phrase').forEach(el => el.classList.add('kinetic-visible')); }
   });
+})();
+
+</script>
+<script>
+/* Inspirado em Cursor Edge Glow e Social Icon Buttons, MicroKit, licença MIT. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  let current = null, x = 0, y = 0, targetX = 0, targetY = 0, vx = 0, vy = 0, frame = 0, last = 0;
+  function prepare(button) {
+    if (!(button instanceof HTMLButtonElement) || button.querySelector(':scope > .cm-glow-layer')) return;
+    if (getComputedStyle(button).position === 'static') button.style.position = 'relative';
+    const layer = document.createElement('span'); layer.className = 'cm-glow-layer'; layer.setAttribute('aria-hidden','true'); button.append(layer);
+  }
+  function paint() { if (!current) return; current.style.setProperty('--glow-x', `${x}%`); current.style.setProperty('--glow-y', `${y}%`); }
+  function tick(now) {
+    if (!current) { frame = 0; return; }
+    const dt = Math.min((now - last) / 1000, .032); last = now;
+    const frequency = 2 * Math.PI * 3.4;
+    vx += (frequency * frequency * (targetX - x) - 2 * .78 * frequency * vx) * dt;
+    vy += (frequency * frequency * (targetY - y) - 2 * .78 * frequency * vy) * dt;
+    x += vx * dt; y += vy * dt; paint();
+    if (Math.abs(targetX-x)>.08 || Math.abs(targetY-y)>.08 || Math.abs(vx)+Math.abs(vy)>.5) frame = requestAnimationFrame(tick); else { x=targetX;y=targetY;vx=vy=0;paint();frame=0; }
+  }
+  function move(button, px, py) {
+    prepare(button);
+    if (current !== button) { if (current) current.classList.remove('cm-glow-active'); current=button; x=px; y=py; vx=vy=0; }
+    current.classList.add('cm-glow-active'); targetX=px; targetY=py;
+    if (reduce.matches) { x=px; y=py; paint(); return; }
+    if (!frame) { last=performance.now(); frame=requestAnimationFrame(tick); }
+  }
+  document.querySelectorAll('button').forEach(prepare);
+  document.addEventListener('pointermove', event => {
+    if (!finePointer.matches || event.pointerType === 'touch') return;
+    const button=event.target instanceof Element && event.target.closest('button');
+    if (!button || button.disabled) return;
+    const box=button.getBoundingClientRect(); if (!box.width || !box.height) return;
+    move(button, Math.max(0,Math.min(100,(event.clientX-box.left)/box.width*100)), Math.max(0,Math.min(100,(event.clientY-box.top)/box.height*100)));
+  }, {passive:true});
+  document.addEventListener('pointerout', event => {
+    const button=event.target instanceof Element && event.target.closest('button');
+    if (button && button === current && !(event.relatedTarget instanceof Node && button.contains(event.relatedTarget))) { button.classList.remove('cm-glow-active'); current=null; }
+  });
+  document.addEventListener('focusin', event => { const button=event.target instanceof HTMLButtonElement ? event.target : null; if (button) move(button,50,50); });
+  document.addEventListener('focusout', event => { if (event.target===current) { current.classList.remove('cm-glow-active'); current=null; } });
+  const socialList = document.querySelector('.cm-socials');
+  if (socialList) {
+    const items=[...socialList.querySelectorAll('.cm-social')];
+    function activate(active) { items.forEach((item,index) => { const i=items.indexOf(active); const neighbor=i>=0 && Math.abs(index-i)===1; item.classList.toggle('cm-neighbor',neighbor); if(neighbor) item.style.setProperty('--neighbor-color',active.style.getPropertyValue('--social-color')); }); }
+    items.forEach(item => {item.addEventListener('pointerenter',()=>activate(item));item.addEventListener('focus',()=>activate(item));item.addEventListener('blur',()=>activate(null));});
+    socialList.addEventListener('pointerleave',()=>activate(null));
+  }
 })();
 
 </script>
