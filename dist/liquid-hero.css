@@ -54,3 +54,10 @@ body{background:#fff}
 .liquid-orb.orb-live .liquid-orb-canvas{opacity:1}
 .liquid-orb.orb-live img{opacity:0}
 @media(prefers-reduced-motion:reduce){.liquid-orb-canvas{cursor:default}}
+/* Graceful interaction on devices with WebGL disabled. */
+.liquid-orb.orb-fallback{perspective:900px}
+.liquid-orb.orb-fallback .liquid-orb-canvas{pointer-events:none}
+.liquid-orb.orb-fallback img{transform:rotateX(var(--orb-rx,0deg)) rotateY(var(--orb-ry,0deg));transition:transform .45s cubic-bezier(.22,1,.36,1);animation:orb-fallback-color 28s ease-in-out infinite;animation-play-state:paused;cursor:grab;pointer-events:auto;touch-action:pan-y}
+.liquid-orb.orb-fallback-active img{animation-play-state:running}
+@keyframes orb-fallback-color{0%,15%,100%{filter:hue-rotate(0deg)}25%,39%{filter:hue-rotate(32deg)}50%,64%{filter:hue-rotate(210deg)}75%,89%{filter:hue-rotate(285deg)}}
+@media(prefers-reduced-motion:reduce){.liquid-orb.orb-fallback img{animation:none;transform:none;transition:none;cursor:default}}

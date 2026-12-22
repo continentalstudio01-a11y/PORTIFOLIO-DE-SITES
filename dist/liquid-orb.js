@@ -6,8 +6,28 @@
   const canvas = root.querySelector('canvas');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = matchMedia('(pointer: coarse)');
-  const gl = canvas.getContext('webgl', {alpha:true, antialias:true, depth:true, premultipliedAlpha:true, powerPreference:'low-power'});
-  if (!gl) return;
+  let fallbackStarted=false;
+  function fallback(){
+    if(fallbackStarted)return;fallbackStarted=true;
+    root.classList.add('orb-fallback');
+    let onScreen=false;
+    function sync(){root.classList.toggle('orb-fallback-active',onScreen&&!document.hidden&&!motion.matches);}
+    function move(e){
+      if(motion.matches)return;
+      const r=root.getBoundingClientRect();
+      root.style.setProperty('--orb-rx',((.5-(e.clientY-r.top)/r.height)*12)+'deg');
+      root.style.setProperty('--orb-ry',(((e.clientX-r.left)/r.width-.5)*16)+'deg');
+    }
+    function reset(){root.style.setProperty('--orb-rx','0deg');root.style.setProperty('--orb-ry','0deg');}
+    root.addEventListener('pointermove',move,{passive:true});root.addEventListener('pointerdown',move,{passive:true});
+    ['pointerleave','pointerup','pointercancel'].forEach(e=>root.addEventListener(e,reset,{passive:true}));
+    if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;sync();}).observe(root);else{onScreen=true;sync();}
+    document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
+  }
+  let gl;
+  try {gl=canvas.getContext('webgl', {alpha:true, antialias:true, depth:true, premultipliedAlpha:true, powerPreference:'low-power'});}
+  catch(e){fallback();return;}
+  if (!gl) {fallback();return;}
   const vertex = `
     attribute vec3 aPosition;
     uniform float uTime, uAspect, uTouch;
@@ -15,9 +35,9 @@
     varying vec3 vNormal, vPosition;
     vec3 shape(vec3 p) {
       float t=uTime;
-      float wave=sin(3.1*p.x+2.6*p.y+1.8*p.z+t*.65)*.043
-        +sin(4.4*p.z-2.2*p.y+t*.47)*.032
-        +sin(3.4*p.y-2.5*p.x+2.0*p.z-t*.61)*.027;
+      float wave=sin(3.1*p.x+2.6*p.y+1.8*p.z+t*.65)*.056
+        +sin(4.4*p.z-2.2*p.y+t*.47)*.038
+        +sin(3.4*p.y-2.5*p.x+2.0*p.z-t*.61)*.033;
       vec3 cursor=normalize(vec3(uPointer*.87,1.0));
       float press=pow(max(dot(p,cursor),0.0),8.0);
       float ripple=sin(16.0*(1.0-dot(p,cursor))-t*4.0)*exp(-6.0*(1.0-dot(p,cursor)));
@@ -64,16 +84,17 @@
       vec3 top=normalize(vec3(.15,.96,-.13));
       vec3 lR=normalize(cross(vec3(0.,1.,0.),left));
       vec3 rR=normalize(cross(vec3(0.,1.,0.),right));
-      float key=softbox(r,left,lR,cross(left,lR),vec2(.28,.72),.20);
-      float rim=softbox(r,right,rR,cross(right,rR),vec2(.105,.84),.12);
-      float upper=softbox(r,top,vec3(1.,0.,0.),normalize(cross(top,vec3(1.,0.,0.))),vec2(.82,.27),.20);
+      float key=softbox(r,left,lR,cross(left,lR),vec2(.17,.52),.16);
+      float rim=softbox(r,right,rR,cross(right,rR),vec2(.065,.66),.10);
+      float upper=softbox(r,top,vec3(1.,0.,0.),normalize(cross(top,vec3(1.,0.,0.))),vec2(.58,.12),.20);
       float fill=pow(max(dot(r,normalize(vec3(-.6,-.38,.7))),0.),5.);
       float floorLight=pow(max(-r.y,0.),3.);
       float diff=.21+.79*max(dot(n,normalize(vec3(-.4,.75,.65))),0.);
-      vec3 base=uColor*(.22+.78*diff);
+      vec3 base=uColor*(.12+.88*diff);
       base+=uColor*(.16*fill+.10*floorLight);
-      base+=mix(uColor,vec3(1.),.52)*f*.42;
-      base=mix(base,mix(uColor,vec3(1.),.92),key*.76);
+      base+=mix(uColor,vec3(1.),.58)*f*.48;
+      base+=mix(uColor,vec3(.8,.86,1.),.25)*pow(max(dot(r,normalize(vec3(-.85,.2,-.30))),0.),8.)*.17;
+      base=mix(base,mix(uColor,vec3(1.),.92),key*.88);
       base=mix(base,vec3(.99,.97,1.),rim*.88);
       base=mix(base,vec3(1.,.96,.94),upper*.80);
       base+=vec3(.035)*fill;
@@ -111,7 +132,7 @@
     count=indices.length;
     uniforms=Object.fromEntries(['uTime','uAspect','uTouch','uPointer','uColor'].map(n=>[n,gl.getUniformLocation(program,n)]));
     gl.clearColor(0,0,0,0);gl.enable(gl.DEPTH_TEST);
-  } catch(e) { console.warn('Orb: static fallback',e);return; }
+  } catch(e) { console.warn('Orb: fallback',e);fallback();return; }
   const colors=[[.89,.024,.08],[.96,.24,.065],[.16,.40,.94],[.52,.17,.82],[.89,.024,.08]];
   let active=false,visible=false,frame=0,last=0,time=0,px=0,py=0,tx=0,ty=0,strength=0,target=0,aspect=1,failed=false;
   function size(){
@@ -161,7 +182,7 @@
   canvas.addEventListener('pointermove',pointer,{passive:true});
   canvas.addEventListener('pointerdown',pointer,{passive:true});
   ['pointerleave','pointerup','pointercancel'].forEach(event=>canvas.addEventListener(event,release,{passive:true}));
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;root.classList.remove('orb-live');sync();});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;root.classList.remove('orb-live');sync();fallback();});
   new ResizeObserver(size).observe(canvas);
   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync();},{threshold:.1}).observe(root);
   else{visible=true;sync();}
