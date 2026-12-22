@@ -45,3 +45,12 @@ body{background:#fff}
 .lead h2{font-size:clamp(3.8rem,5.72vw,6.65rem);letter-spacing:-.077em;line-height:1.1}
 .lead h2 i{font-style:normal;font-size:.88em;color:var(--red);margin-left:.046em}
 @media(max-width:650px){.lead h2{font-size:clamp(2.12rem,10vw,3.8rem)}}
+/* Real-time procedural sculpture: image remains a no-WebGL fallback. */
+.liquid-orb{cursor:default}
+.liquid-orb::before{inset:18%;background:radial-gradient(ellipse,#ed08100c,transparent 72%)}
+.liquid-orb::after{bottom:9%;left:26%;width:48%;height:8%;background:radial-gradient(ellipse,#39252a24,transparent 72%);filter:blur(9px)}
+.liquid-orb-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;opacity:0;touch-action:pan-y;cursor:grab}
+.liquid-orb-canvas:active{cursor:grabbing}
+.liquid-orb.orb-live .liquid-orb-canvas{opacity:1}
+.liquid-orb.orb-live img{opacity:0}
+@media(prefers-reduced-motion:reduce){.liquid-orb-canvas{cursor:default}}
