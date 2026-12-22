@@ -116,7 +116,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
 @media(prefers-reduced-motion:reduce){.cm-glow-layer,.cm-social,.cm-social svg{transition:none!important}.cm-social:hover .cm-social-icon,.cm-social:focus-visible .cm-social-icon{transform:none}.cm-social:hover .cm-social-arrow,.cm-social:focus-visible .cm-social-arrow{transform:translateY(250%)}}
 
 </style>
-<style>@media(max-width:800px),(pointer:coarse){.tech-pulse{animation:none!important;filter:none!important;stroke-dasharray:none;opacity:.25}.slide,.grid-item{filter:none!important}.kinetic-word{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}</style></head>
+<style>@media(max-width:800px),(pointer:coarse){.tech-pulse{animation:none!important;filter:none!important;stroke-dasharray:none;opacity:.25}.slide,.grid-item{filter:none!important}.kinetic-word{filter:none!important}.kinetic-lite{opacity:0;transform:translateY(9px)}.kinetic-lite.kinetic-visible{animation:continental-lite .58s cubic-bezier(.22,1,.36,1) both}@keyframes continental-lite{to{opacity:1;transform:translateY(0)}}} @media(prefers-reduced-motion:reduce){.kinetic-lite{opacity:1;transform:none;animation:none!important}}</style></head>
 <body id="inicio">
 <header class="mast"><div class="wrap bar">
  <a class="brand" href="#inicio" aria-label="Continental MKT, início">Continental MKT</a>
@@ -309,9 +309,10 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
    https://github.com/harshjdhv/componentry/blob/main/LICENSE */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || matchMedia('(max-width: 800px), (pointer: coarse)').matches || !('IntersectionObserver' in window)) return;
-  const selector = 'h1,h2,h3,p,summary,nav a,footer a,footer span,button,label,.tech-node,.tech-center,.tech-eyebrow,.info span,.grid-name,.current strong,.current small';
-  const exclude = 'script,style,svg,textarea,select,option,input,[contenteditable],.velocity-banner,.sr,.sr-only,[role="status"],[aria-live],.kinetic-phrase';
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  const mobileText = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+  const selector = mobileText ? 'h1,h2,h3' : 'h1,h2,h3,p,summary,nav a,footer a,footer span,button,label,.tech-node,.tech-center,.tech-eyebrow,.info span,.grid-name,.current strong,.current small';
+  const exclude = 'script,style,svg,textarea,select,option,input,[contenteditable],.velocity-banner,.sr,.sr-only,[role="status"],[aria-live],.kinetic-phrase' + (mobileText ? ',.real-card,.grid-item,.info,.current,.reel' : '');
   const watcher = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -342,6 +343,24 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
       });
       node.replaceWith(phrase); watcher.observe(phrase);
     });
+  }
+  if (mobileText) {
+    // Preserve word-by-word headings; other copy uses a single compositor animation.
+    // No full-document mutation observer, no blur, no per-frame JavaScript.
+    function initMobileText() {
+      if (reduced.matches) return;
+      convert(document.body);
+      document.querySelectorAll('main p,main summary,.tech-eyebrow,footer a').forEach(el => {
+        if (el.closest(exclude) || el.closest('dialog')) return;
+        el.classList.add('kinetic-lite'); watcher.observe(el);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileText, {once:true});
+    else initMobileText();
+    reduced.addEventListener('change', event => {
+      if (event.matches) { watcher.disconnect(); document.querySelectorAll('.kinetic-phrase,.kinetic-lite').forEach(el => el.classList.add('kinetic-visible')); }
+    });
+    return;
   }
   convert(document.body);
   const pending = new Set(); let queued = false;
