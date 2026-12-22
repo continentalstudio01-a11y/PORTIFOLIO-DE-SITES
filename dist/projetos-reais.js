@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const data=[
+    ['bento-pet','Bento & Cia.','Pet shop premium','#294733'],
     ['alvea','ALVÉA','Odontologia contemporânea','#153739'],
     ['aurea','AUREA','Imobiliária premium','#363c34'],
     ['entre','ENTRE','Casa, decoração e design','#817362'],
