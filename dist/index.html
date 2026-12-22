@@ -50,6 +50,18 @@
 @media(prefers-reduced-motion:reduce){.velocity-track{will-change:auto;transform:none!important}}
 
 </style>
+<style>
+/* Revelação progressiva de palavras; texto permanece disponível sem JavaScript. */
+.kinetic-phrase,.kinetic-word{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;line-height:inherit!important;margin:0!important;padding:0!important;background:none!important;border:0!important}
+.kinetic-phrase{display:inline!important}.kinetic-word{display:inline-block!important}
+@media (prefers-reduced-motion: no-preference) {
+ .kinetic-word {display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(4px)}
+ .kinetic-visible .kinetic-word {animation:continental-reveal .7s cubic-bezier(.22,1,.36,1) var(--kinetic-delay,0ms) both}
+ @keyframes continental-reveal {to {opacity:1;transform:translateY(0);filter:blur(0)}}
+}
+@media (prefers-reduced-motion: reduce) {.kinetic-word {opacity:1;transform:none;filter:none;animation:none!important}}
+
+</style>
 </head>
 <body id="inicio">
 <header class="mast"><div class="wrap bar">
@@ -229,6 +241,68 @@
   reduce.addEventListener('change', () => { if (reduce.matches) { lines.forEach(item => item.track.style.transform = ''); } else { layout(); start(); } });
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; start(); }).observe(banner); else { visible = true; start(); }
   layout(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+})();
+
+</script>
+<script>
+/* Kinetic Text Reveal: inspirado em Componentry, Harsh Jadhav, licença MIT.
+   https://github.com/harshjdhv/componentry/blob/main/LICENSE */
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  const selector = 'h1,h2,h3,p,summary,nav a,footer a,footer span,button,label,.tech-node,.tech-center,.tech-eyebrow,.info span,.grid-name,.current strong,.current small';
+  const exclude = 'script,style,svg,textarea,select,option,input,[contenteditable],.velocity-banner,.sr,.sr-only,[role="status"],[aria-live],.kinetic-phrase';
+  const watcher = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('kinetic-visible');
+      watcher.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+  function convert(root) {
+    if (!(root instanceof Element) || root.closest(exclude)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || !node.nodeValue.trim() || !parent.closest(selector) || parent.closest(exclude)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const texts = []; while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(node => {
+      if (!node.parentElement || node.parentElement.closest(exclude)) return;
+      const phrase = document.createElement('span'); phrase.className = 'kinetic-phrase';
+      let index = 0;
+      node.nodeValue.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { phrase.append(document.createTextNode(part)); return; }
+        const word = document.createElement('span'); word.className = 'kinetic-word';
+        word.style.setProperty('--kinetic-delay', `${Math.min(index++ * 35, 280)}ms`);
+        word.textContent = part; phrase.append(word);
+      });
+      node.replaceWith(phrase); watcher.observe(phrase);
+    });
+  }
+  convert(document.body);
+  const pending = new Set(); let queued = false;
+  const mutations = new MutationObserver(records => {
+    records.forEach(record => {
+      if (record.type === 'characterData') { if (record.target.parentElement) pending.add(record.target.parentElement); }
+      else record.addedNodes.forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) pending.add(node);
+        else if (node.nodeType === Node.TEXT_NODE && node.parentElement) pending.add(node.parentElement);
+      });
+    });
+    if (!queued && pending.size) {
+      queued = true; requestAnimationFrame(() => {
+        queued = false; const batch = [...pending]; pending.clear(); batch.forEach(convert);
+      });
+    }
+  });
+  mutations.observe(document.body, { childList: true, subtree: true, characterData: true });
+  reduced.addEventListener('change', event => {
+    if (event.matches) { watcher.disconnect(); mutations.disconnect(); document.querySelectorAll('.kinetic-phrase').forEach(el => el.classList.add('kinetic-visible')); }
+  });
 })();
 
 </script>
