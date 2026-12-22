@@ -26,3 +26,14 @@
 .real-track:focus-visible{outline:2px solid #e52b24;outline-offset:-2px}
 @media(max-width:700px){.real-portfolio .real-head{align-items:flex-start;flex-direction:column;margin-bottom:18px}.real-track{gap:12px}.real-card{flex-basis:min(80vw,360px)}.real-nav button{width:41px;height:41px}.real-card-meta{padding:14px}.real-portfolio h2{font-size:2.7rem}}
 @media(prefers-reduced-motion:reduce){.real-card,.real-preview iframe{transition:none}.real-card:hover{transform:none}}
+/* Continuous single-copy ring: transforms do not move DOM nodes or reload the microsites. */
+.real-track{display:block;position:relative;overflow:hidden;padding:0;scroll-snap-type:none;touch-action:pan-y;scrollbar-width:none;isolation:isolate}
+.real-track::-webkit-scrollbar{display:none}
+.real-card{position:absolute;top:8px;left:0;width:clamp(275px,30vw,436px);flex:none;transform:translate3d(0,0,0);transition:box-shadow .25s;contain:layout paint style}
+.real-card:hover{transform:none;box-shadow:0 18px 36px #14141414}
+.real-card:not(.is-invisible){will-change:transform}
+.real-card.is-invisible{visibility:hidden;pointer-events:none}
+.real-card.is-invisible iframe,.real-track.out-of-view iframe{visibility:hidden}
+.real-preview iframe{overflow:hidden}
+.real-track.is-dragging{cursor:grabbing;user-select:none}
+@media(max-width:700px){.real-card{width:min(80vw,360px)}}
