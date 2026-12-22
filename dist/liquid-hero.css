@@ -5,27 +5,33 @@ body{background:#fff}
 .mast .brand{font-family:Fustat,DM,Inter,sans-serif;font-size:1.35rem;font-weight:700;white-space:nowrap;letter-spacing:-.07em}
 .mast #nav{position:static;transform:none;gap:clamp(18px,2.4vw,42px);margin:auto}
 .mast #nav a{color:#454b55;font-weight:500;font-size:.88rem}
-.mast #nav a:after{background:#0084ff}
-.mast .pill,.liquid-cta{border:1px solid #0079e921;border-radius:16px;background:rgba(0,132,255,.86);color:#fff;box-shadow:inset 0 4px 4px #ffffff59,0 9px 24px #0084ff2b;font-family:Inter,sans-serif;transition:transform .25s ease,background .25s ease}
+.mast #nav a:after{background:#ed0810}
+.mast .pill,.liquid-cta{border:1px solid #c6061021;border-radius:16px;background:rgba(237,8,16,.94);color:#fff;box-shadow:inset 0 4px 4px #ffffff59,0 9px 24px #ed08102b;font-family:Inter,sans-serif;transition:transform .25s ease,background .25s ease}
 .mast .pill{padding:11px 14px;font-size:.84rem;min-height:44px}
-.mast .pill:hover,.liquid-cta:hover{transform:scale(1.025);background:#0078e9}
+.mast .pill:hover,.liquid-cta:hover{transform:scale(1.025);background:#c90710}
 .liquid-hero{isolation:isolate;position:relative;overflow:hidden;background:#fff;padding:clamp(52px,6.7vw,102px) 0 34px}
-.liquid-hero:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(ellipse 520px 390px at 5% 0%,#60b1ff47,transparent 100%),radial-gradient(ellipse 320px 260px at 0% 17%,#319aff26,transparent 100%)}
+.liquid-hero:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(ellipse 520px 390px at 5% 0%,#ff8e9447,transparent 100%),radial-gradient(ellipse 320px 260px at 0% 17%,#ed08101c,transparent 100%)}
 .liquid-inner{width:min(100% - 96px,1460px);max-width:1600px;margin:auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(22px,4vw,70px);min-height:clamp(450px,41vw,650px)}
 .liquid-copy{position:relative;z-index:2;padding:10px 0 30px}
 .liquid-proof{display:inline-flex;align-items:center;gap:9px;color:#354154;font:500 13px/1.4 Inter,sans-serif;letter-spacing:-.015em;margin-bottom:23px}
-.liquid-proof svg{width:19px;height:19px;color:#ff801e}
+.liquid-proof svg{width:19px;height:19px;color:#ed0810}
 .liquid-hero h1{font:700 clamp(3.25rem,5.25vw,4.6875rem)/1.05 Fustat,DM,Inter,sans-serif;letter-spacing:-.045em;max-width:760px;color:#10151e;text-wrap:balance}
-.liquid-hero h1 em{font:inherit;color:#007cf2;letter-spacing:inherit}
+.liquid-hero h1 em{font:inherit;color:#ed0810;letter-spacing:inherit}
 .liquid-copy>p{font:400 clamp(1rem,1.4vw,1.125rem)/1.65 Inter,sans-serif;letter-spacing:-.035em;color:#535d6c;max-width:510px;margin:24px 0 30px}
 .liquid-actions{display:flex;align-items:center;flex-wrap:wrap;gap:21px}
 .liquid-cta{display:inline-flex;align-items:center;gap:15px;font-size:1rem;font-weight:700;padding:15px 15px 15px 23px;min-height:60px;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-.liquid-arrow{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#fff;color:#007ef4;flex:none}
+.liquid-arrow{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#fff;color:#ed0810;flex:none}
 .liquid-arrow svg{width:18px;height:18px}
 .liquid-secondary{font:500 .92rem/1.4 Inter,sans-serif;letter-spacing:-.02em;color:#344255;display:inline-flex;align-items:center;gap:5px;padding:8px 0}
-.liquid-secondary:hover{color:#007cf2}
+.liquid-secondary:hover{color:#ed0810}
 .liquid-orb{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:visible;isolation:isolate;min-width:0}
-.liquid-orb video{width:100%;height:100%;object-fit:contain;transform:scale(1.12);filter:hue-rotate(-55deg) saturate(250%) brightness(1.2) contrast(1.1);mix-blend-mode:multiply;pointer-events:none}
+.liquid-orb{--orb-hue:0deg;--orb-glow:#ed081027}
+.liquid-orb::before{content:"";position:absolute;inset:13%;background:radial-gradient(ellipse,var(--orb-glow),transparent 70%);border-radius:50%;pointer-events:none;transition:background 1.6s}
+.liquid-orb::after{content:"";position:absolute;width:58%;height:7%;bottom:8%;left:21%;background:radial-gradient(ellipse,#56111a27,transparent 72%);filter:blur(7px);pointer-events:none}
+.liquid-orb img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transform:translate3d(0,0,0) scale(1.02);filter:hue-rotate(var(--orb-hue));transition:filter 1.8s cubic-bezier(.4,0,.2,1);pointer-events:none;animation:orb-float 9s ease-in-out infinite;animation-play-state:paused}
+.liquid-orb.is-animated img{animation-play-state:running}
+@keyframes orb-float{0%,100%{transform:translate3d(0,0,0) rotate(-5deg) scale(1.02)}50%{transform:translate3d(0,-12px,0) rotate(5deg) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.liquid-orb img{animation:none;transition:none}}
 .liquid-stack{width:min(100% - 96px,1460px);margin:12px auto 0;border-top:1px solid #e9edf2;padding:25px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
 .liquid-stack p{color:#697483;font:500 .8rem/1.4 Inter,sans-serif;white-space:nowrap}
 .liquid-marks{display:flex;align-items:center;justify-content:space-between;flex:1;max-width:860px;gap:clamp(16px,3vw,64px);color:#6b7480;flex-wrap:wrap}
@@ -34,7 +40,7 @@ body{background:#fff}
 .real-portfolio{scroll-margin-top:100px}
 #processo,#duvidas,#tecnologias{scroll-margin-top:105px}
 @media(max-width:900px){.mast{top:12px;width:calc(100% - 24px);margin-top:12px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}.mast .bar{height:60px;padding:0 12px;gap:9px}.mast .brand{font-size:1.17rem}.mast .pill{margin-left:auto;padding:10px 12px}.mast #nav{display:none;position:absolute;top:calc(100% + 8px);left:0;width:100%;padding:16px;margin:0;border:1px solid #0000001a;border-radius:16px;background:#fffffff5;box-shadow:0 14px 24px #172c4d15}.mast #nav.visible{display:grid;gap:8px}.mast #nav a{padding:8px 8px}.mast .hamburger{display:grid}.liquid-inner{width:calc(100% - 48px);gap:8px;min-height:0;grid-template-columns:1fr 1fr}.liquid-hero h1{font-size:clamp(2.8rem,6vw,4rem)}.liquid-stack{width:calc(100% - 48px);gap:20px}.liquid-marks{max-width:none}}
-@media(max-width:650px){.liquid-hero{padding:45px 0 22px}.liquid-inner{grid-template-columns:1fr;text-align:left;width:calc(100% - 40px);gap:0}.liquid-copy{padding:0;z-index:2}.liquid-proof{margin-bottom:16px;font-size:.76rem}.liquid-hero h1{font-size:clamp(2.6rem,10.7vw,3.7rem);letter-spacing:-.045em}.liquid-copy>p{margin:17px 0 23px;font-size:1rem;line-height:1.55}.liquid-actions{gap:15px}.liquid-cta{min-height:54px;padding:12px 12px 12px 17px;font-size:.88rem}.liquid-arrow{width:28px;height:28px}.liquid-secondary{font-size:.83rem}.liquid-orb{width:min(100%,390px);justify-self:center;margin:-5px 0 -12px;aspect-ratio:1.12}.liquid-orb video{transform:scale(1.07);filter:hue-rotate(-55deg) saturate(250%) brightness(1.2) contrast(1.1)}.liquid-stack{width:calc(100% - 40px);padding:16px 0 4px;display:block}.liquid-stack p{margin:0 0 17px}.liquid-marks{justify-content:flex-start;gap:14px 20px}.liquid-marks span{font-size:.92rem}.liquid-marks svg{width:17px;height:17px}.mast .pill span[data-icon]{display:none}.mast .pill{font-size:.78rem;min-height:39px}.mast .brand{font-size:1.05rem}.real-portfolio{scroll-margin-top:82px}}
+@media(max-width:650px){.liquid-hero{padding:45px 0 22px}.liquid-inner{grid-template-columns:1fr;text-align:left;width:calc(100% - 40px);gap:0}.liquid-copy{padding:0;z-index:2}.liquid-proof{margin-bottom:16px;font-size:.76rem}.liquid-hero h1{font-size:clamp(2.6rem,10.7vw,3.7rem);letter-spacing:-.045em}.liquid-copy>p{margin:17px 0 23px;font-size:1rem;line-height:1.55}.liquid-actions{gap:15px}.liquid-cta{min-height:54px;padding:12px 12px 12px 17px;font-size:.88rem}.liquid-arrow{width:28px;height:28px}.liquid-secondary{font-size:.83rem}.liquid-orb{width:min(100%,390px);justify-self:center;margin:-5px 0 -12px;aspect-ratio:1.12}.liquid-orb img{max-height:100%;width:100%;object-fit:contain}.liquid-stack{width:calc(100% - 40px);padding:16px 0 4px;display:block}.liquid-stack p{margin:0 0 17px}.liquid-marks{justify-content:flex-start;gap:14px 20px}.liquid-marks span{font-size:.92rem}.liquid-marks svg{width:17px;height:17px}.mast .pill span[data-icon]{display:none}.mast .pill{font-size:.78rem;min-height:39px}.mast .brand{font-size:1.05rem}.real-portfolio{scroll-margin-top:82px}}
 @media(prefers-reduced-motion:reduce){.liquid-cta,.mast .pill{transition:none}}
 .lead h2{font-size:clamp(3.8rem,5.72vw,6.65rem);letter-spacing:-.077em;line-height:1.1}
 .lead h2 i{font-style:normal;font-size:.88em;color:var(--red);margin-left:.046em}

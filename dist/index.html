@@ -116,7 +116,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
 @media(prefers-reduced-motion:reduce){.cm-glow-layer,.cm-social,.cm-social svg{transition:none!important}.cm-social:hover .cm-social-icon,.cm-social:focus-visible .cm-social-icon{transform:none}.cm-social:hover .cm-social-arrow,.cm-social:focus-visible .cm-social-arrow{transform:translateY(250%)}}
 
 </style>
-<style>@media(max-width:800px),(pointer:coarse){.tech-pulse{animation:none!important;filter:none!important;stroke-dasharray:none;opacity:.25}.slide,.grid-item{filter:none!important}.kinetic-word{filter:none!important}.kinetic-lite{opacity:0;transform:translateY(9px)}.kinetic-lite.kinetic-visible{animation:continental-lite .58s cubic-bezier(.22,1,.36,1) both}@keyframes continental-lite{to{opacity:1;transform:translateY(0)}}} @media(prefers-reduced-motion:reduce){.kinetic-lite{opacity:1;transform:none;animation:none!important}}</style><link rel="stylesheet" href="liquid-hero.css?v=1"></head>
+<style>@media(max-width:800px),(pointer:coarse){.tech-pulse{animation:none!important;filter:none!important;stroke-dasharray:none;opacity:.25}.slide,.grid-item{filter:none!important}.kinetic-word{filter:none!important}.kinetic-lite{opacity:0;transform:translateY(9px)}.kinetic-lite.kinetic-visible{animation:continental-lite .58s cubic-bezier(.22,1,.36,1) both}@keyframes continental-lite{to{opacity:1;transform:translateY(0)}}} @media(prefers-reduced-motion:reduce){.kinetic-lite{opacity:1;transform:none;animation:none!important}}</style><link rel="stylesheet" href="liquid-hero.css?v=2"></head>
 <body id="inicio">
 <header class="mast"><div class="wrap bar">
  <a class="brand" href="#inicio" aria-label="Continental MKT, início">Continental MKT</a>
@@ -133,7 +133,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
       <p>Criamos sites e landing pages profissionais que unem design, tecnologia e movimento para transformar a presença digital da sua marca.</p>
       <div class="liquid-actions"><button class="liquid-cta" type="button" data-quote>Quero meu site <span class="liquid-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><a class="liquid-secondary" href="#projetos-reais">Ver nossos projetos <span aria-hidden="true">↘</span></a></div>
     </div>
-    <div class="liquid-orb" aria-hidden="true"><video id="liquid-orb-video" width="500" height="500" muted loop playsinline preload="none" poster="media/hero/orb.webp" data-src="media/hero/orb.mp4"></video></div>
+    <div class="liquid-orb" aria-hidden="true"><img id="liquid-orb-render" src="media/hero/orb-ruby.webp" width="1000" height="1000" alt="" fetchpriority="high" decoding="async"></div>
   </div>
   <div class="liquid-stack"><p>Tecnologias que usamos nos projetos</p><div class="liquid-marks" aria-label="HTML5, CSS3, JavaScript, GitHub e Vercel">
     <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18l-1.7 18L12 22 4.7 20ZM7 6l.4 5h9l-.3 5L12 17l-4-.9-.2-2h2l.1.8 2.1.5 2-.5.2-2H7.1L6.5 6h11.2l-.2 2H9z" fill-rule="evenodd"/></svg>HTML5</span>
@@ -459,10 +459,17 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
 </script>
 <script>
 (() => {
- const video=document.getElementById('liquid-orb-video');if(!video)return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let visible=false;
- const sync=()=>{const play=visible&&!document.hidden&&!reduced.matches&&!navigator.connection?.saveData;if(play){if(!video.getAttribute('src')) video.src=video.dataset.src;video.play().catch(()=>{});}else{video.pause();}};
- if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.12}).observe(video);}else{visible=true;sync();}
- document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
+ const orb=document.querySelector('.liquid-orb');if(!orb)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const colors=[[0,'#ed081027'],[35,'#ff8f2522'],[210,'#0084ff25'],[285,'#ad43ff24']];
+ let visible=false,timer=null,index=0;
+ const paint=()=>{const [hue,glow]=colors[index];orb.style.setProperty('--orb-hue',hue+'deg');orb.style.setProperty('--orb-glow',glow);};
+ function sync(){const active=visible&&!document.hidden&&!reduced.matches;
+  orb.classList.toggle('is-animated',active);
+  if(active&&!timer){timer=setInterval(()=>{index=(index+1)%colors.length;paint();},6500);}
+  else if(!active&&timer){clearInterval(timer);timer=null;}
+ }
+ if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.15}).observe(orb);}else{visible=true;sync();}
+ document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);paint();
 })();
 </script></body></html>
