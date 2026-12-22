@@ -3,13 +3,46 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portfólio de sites profissionais | Continental MKT</title>
-<meta name="description" content="Assista a 10 referências visuais de sites para inspirar seu projeto com a Continental MKT.">
+<meta name="description" content="Conheça 10 referências visuais de sites para inspirar seu projeto com a Continental MKT.">
 <meta name="theme-color" content="#fafafa"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23202831%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2227%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ECM%3C%2Ftext%3E%3C%2Fsvg%3E">
 
 <link rel="preload" as="font" type="font/woff" href="media/DMSans_700Bold.woff" crossorigin>
 <link rel="stylesheet" href="identidade.css"><link rel="stylesheet" href="preview-modelos.css"><link rel="stylesheet" href="motion-rework.css">
 <script defer src="catalogo.js"></script><script defer src="identidade.js"></script>
-<script defer src="referencias.js"></script><script defer src="media/motion-15.0.3.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+'use strict';
+const refs=[
+ {name:'Cluley',sector:'Balas e produtos',kind:'lojas',file:'ref-00'},
+ {name:'Figgo',sector:'Colecionáveis',kind:'lojas',file:'ref-01'},
+ {name:'Ember & Wick',sector:'Casa e aromas',kind:'lojas',file:'ref-02'},
+ {name:'Ambrine',sector:'Beleza e cuidados',kind:'lojas',file:'ref-03'},
+ {name:'Strawberry',sector:'Sorvetes e alimentos',kind:'lojas',file:'ref-04'},
+ {name:'Cinema',sector:'Livros e entretenimento',kind:'institucional',file:'ref-05'},
+ {name:'Arquitetura',sector:'Construção e arquitetura',kind:'servicos',file:'ref-06'},
+ {name:'Koko',sector:'Água de coco e bebidas',kind:'landing',file:'ref-07'},
+ {name:'Kinestra',sector:'Design e tecnologia',kind:'landing',file:'ref-08'},
+ {name:'Fable',sector:'Portfólio criativo',kind:'institucional',file:'ref-09'}
+];
+const path=p=>'media/referencias/'+p.file, deck=$('#deck'),reel=$('.reel'),grid=$('#grid'),quote=$('#quote'),form=$('#quote form'),reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+list('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));menuSetup($('.hamburger'),$('#nav'));
+let current=0,playing=!reducedMotion.matches,heroTimer=null,startX=null;
+const slides=[],thumbs=[],cards=[];
+const normalize=s=>s.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function playback(video,src){if(video.dataset.src!==src){video.src=src;video.dataset.src=src}video.play().catch(()=>{})}
+function resetTimer(){stopTimer();if(playing&&!quote.open&&!document.hidden)heroTimer=setInterval(()=>choose(current+1),7000)}
+function stopTimer(){if(heroTimer)clearInterval(heroTimer);heroTimer=null}
+function choose(n){current=(n+refs.length)%refs.length;slides.forEach((s,i)=>{let d=(i-current+refs.length)%refs.length;if(d>refs.length/2)d-=refs.length;s.dataset.at=d;s.hidden=Math.abs(d)>1;s.setAttribute('aria-hidden',String(d!==0));let v=s.querySelector('video');if(d===0&&playing)playback(v,path(refs[i])+'.mp4');else {v.pause();v.removeAttribute('src');delete v.dataset.src;v.load()}thumbs[i].setAttribute('aria-pressed',String(d===0))});const p=refs[current];$('#title').textContent=p.name;$('#subtitle').textContent=p.sector;$('.laptop').innerHTML='<img class="device-ref" alt="" src="'+path(p)+'.webp">';$('.handset').innerHTML='<img class="device-ref" alt="" src="'+path(p)+'.webp">';resetTimer()}
+refs.forEach((p,i)=>{let s=document.createElement('div');s.className='slide';s.innerHTML='<video muted playsinline loop preload="none" poster="'+path(p)+'.webp" aria-hidden="true"></video>';deck.append(s);slides.push(s);let t=document.createElement('button');t.className='thumb';t.setAttribute('aria-label','Mostrar '+p.name+' · '+p.sector);t.innerHTML='<img src="'+path(p)+'.webp" alt="" loading="lazy">';t.onclick=()=>choose(i);reel.append(t);thumbs.push(t);let c=document.createElement('div');c.className='grid-item';c.innerHTML='<span class="project-visual"><video muted playsinline loop preload="none" poster="'+path(p)+'.webp" aria-hidden="true"></video></span><span class="grid-name"><span><b>'+p.name+'</b><small>'+p.sector+'</small></span></span>';let v=c.querySelector('video');c.onpointerenter=()=>{if(!reducedMotion.matches)playback(v,path(p)+'.mp4')};c.onpointerleave=()=>{v.pause();v.removeAttribute('src');delete v.dataset.src;v.load()};grid.append(c);cards.push(c);form.referencia.add(new Option(p.name+' · '+p.sector,p.file))});
+$('.prev').onclick=()=>choose(current-1);$('.next').onclick=()=>choose(current+1);
+deck.addEventListener('pointerdown',e=>startX=e.clientX);deck.addEventListener('pointerup',e=>{if(startX!==null&&Math.abs(e.clientX-startX)>60){choose(current+(e.clientX<startX?1:-1));startX=null}});
+let category='all';const search=$('.search input');function filter(){let count=0,q=normalize(search.value.trim());refs.forEach((p,i)=>{let visible=(category==='all'||category===p.kind)&&normalize(p.name+' '+p.sector).includes(q);cards[i].hidden=!visible;if(visible)count++});$('#amount').textContent=count;$('#found').textContent=count+(count===1?' referência':' referências');$('#empty').hidden=count>0;list('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===category)))}list('#filters button').forEach(b=>b.onclick=()=>{category=b.dataset.kind;filter()});search.oninput=filter;$('#empty button').onclick=()=>{category='all';search.value='';filter();search.focus()};
+function openQuote(model){if(model)form.referencia.value=model.file;form.empresa.setCustomValidity('');$('#copy').textContent='Copiar pedido';$('#instruction').textContent='Revise a mensagem no WhatsApp antes de enviar.';quote.showModal();stopTimer()}
+list('[data-quote]').forEach(b=>b.onclick=()=>openQuote());$('#quote .close').onclick=()=>quote.close();quote.onclose=resetTimer;
+function message(){let p=refs.find(x=>x.file===form.referencia.value);return ['Olá, Continental! Gostaria de um orçamento para um site.','Minha empresa é '+form.empresa.value.trim()+'.','Objetivo — '+form.objetivo.value,p?'Referência visual — '+p.name+' ('+p.sector+')':'',form.detalhes.value.trim()].filter(Boolean).join('\n')}
+function valid(){form.empresa.setCustomValidity(form.empresa.value.trim()?'':'Informe o nome da empresa.');return form.reportValidity()}form.oninput=()=>form.empresa.setCustomValidity('');form.onsubmit=e=>{e.preventDefault();if(!valid())return;window.open('https://wa.me/5588997057623?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer');$('#instruction').textContent='Se o WhatsApp não abrir, copie o pedido e envie pelo e-mail abaixo.'};$('#copy').onclick=async()=>{if(!valid())return;try{await navigator.clipboard.writeText(message());$('#copy').textContent='Pedido copiado'}catch{let field=document.createElement('textarea');field.readOnly=true;field.value=message();field.rows=6;field.setAttribute('aria-label','Texto do pedido');form.append(field);field.select();$('#instruction').textContent='Copie o texto selecionado e envie pelo canal de sua preferência.'}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimer();else resetTimer()});choose(0);filter();
+
+},{once:true});</script><script defer src="media/motion-15.0.3.js"></script>
 <style>.slide video,.project-visual video{display:block;width:100%;height:100%;object-fit:cover;background:#ededed}.device-ref{width:100%;height:100%;object-fit:cover;border-radius:inherit}.slide[hidden],.grid-item[hidden]{display:none!important}.ref-modal{background:#151517!important;color:#fff;display:flex;flex-direction:column;padding:0}.ref-modal:not([open]){display:none}.ref-modal .ref-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem}.ref-modal h2{font-size:clamp(1.25rem,2vw,1.8rem)}.ref-modal .close{color:#111}.ref-modal .ref-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 1.5rem 1.5rem}.ref-modal video{max-width:100%;max-height:100%;width:min(1300px,100%);background:#000}.ref-modal .ref-actions{padding:0 1.5rem 1.2rem;text-align:center}.ref-modal .ref-actions .pill{background:#fff;color:#111}.ref-modal .ref-note{font-size:.85rem;color:#ddd;margin-top:.7rem}@media(max-width:600px){.ref-modal .ref-header{padding:1rem}.ref-modal .ref-body{padding:.5rem}.ref-modal .ref-actions{padding:0 .8rem 1rem}}</style>
 <style>
 /* Conexões de tecnologia para o portfólio Continental MKT. */
@@ -90,7 +123,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
 <main>
  <section id="destaques" aria-label="Sites em destaque" aria-roledescription="carrossel">
   <div class="lead"><h1>Portfólio de <em>sites</em><i>.</i></h1>
-  <p>Assista às referências e descubra qual estilo combina com a sua marca.</p></div>
+  <p>Explore as referências e descubra qual estilo combina com a sua marca.</p></div>
   <div class="stage">
     <div id="deck"></div>
     <button class="round prev" data-icon="back" aria-label="Projeto anterior"></button>
@@ -98,14 +131,12 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
   </div>
   <div class="legend">
     <div class="info"><h2 id="title"></h2><span id="subtitle"></span></div>
-    <button id="pause" class="round" aria-label="Pausar apresentação"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="1"></circle></svg><span></span></button>
-    <button class="pill" id="open"><span data-icon="view"></span>Assistir vídeo</button>
   </div>
   <div class="reel" aria-label="Escolher modelo em destaque" role="group"></div>
   <noscript>Ative o JavaScript para navegar pelos sites e testar os modelos. Para falar com a Continental, escreva para continentalmkt01@gmail.com.</noscript>
  </section>
  <section id="portfolio" class="wrap">
-  <div class="heading"><h2>Referências em vídeo<sup id="amount">10</sup></h2>
+  <div class="heading"><h2>Referências visuais<sup id="amount">10</sup></h2>
    <label class="search"><span class="sr">Buscar projeto</span><span data-icon="search"></span><input type="search" placeholder="Buscar referência ou segmento" autocomplete="off"></label>
   </div>
   <div id="filters" role="group" aria-label="Filtrar projetos">
@@ -117,15 +148,15 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
   </div>
   <div id="grid"></div><p class="sr" role="status" id="found"></p>
   <div id="empty" hidden><p>Nenhum projeto com esses filtros.</p><button>Limpar busca e filtros</button></div>
-  <p class="notice">Vídeos de referência de terceiros enviados para demonstração de estilos. Os vídeos não são sites navegáveis nem representam projetos executados pela Continental MKT.</p>
+  <p class="notice">Referências visuais de terceiros apresentadas para inspiração. Elas não representam projetos executados pela Continental MKT.</p>
  </section>
  <section id="processo"><div class="wrap duo">
   <div data-reveal><h2>Como criamos<br> o <em>seu site.</em></h2>
-    <details name="etapa" open><summary>Escolha uma inspiração</summary><p>Assista aos vídeos e escolha o estilo que combina com seu negócio. A referência escolhida pode acompanhar seu pedido de orçamento.</p></details>
+    <details name="etapa" open><summary>Escolha uma inspiração</summary><p>Explore as referências e escolha o estilo que combina com seu negócio. A referência escolhida pode acompanhar seu pedido de orçamento.</p></details>
     <details name="etapa"><summary>Personalizamos cada página</summary><p>Com a sua marca, suas fotos e seus textos, montamos o caminho que seu cliente vai percorrer até pedir um orçamento, agendar ou comprar.</p></details>
     <details name="etapa"><summary>Você testa antes da publicação</summary><p>Enviamos uma prévia para você conferir os detalhes no celular e no computador. Fazemos os ajustes combinados e publicamos o site com a sua aprovação.</p></details>
   </div>
-  <button class="device-demo" aria-label="Explorar projeto em destaque"><span class="laptop"></span><span class="handset"></span></button>
+  <div class="device-demo" aria-hidden="true"><span class="laptop"></span><span class="handset"></span></div>
  </div></section>
  <section class="velocity-banner" aria-label="Sites que conectam marcas e pessoas">
   <p class="velocity-accessible">Sites que conectam marcas e pessoas. Ideias que ganham movimento.</p>
@@ -158,7 +189,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
   <div data-reveal>
    <details><summary>Quanto custa criar um site?</summary><p>O valor e o prazo dependem da quantidade de páginas e das funções que você precisa. Escolha uma referência e conte um pouco sobre a sua empresa para receber uma proposta.</p></details>
    <details><summary>Posso combinar elementos de vários modelos?</summary><p>Sim. Escolha o modelo principal e, nos detalhes do orçamento, indique o que gostou nos outros. Podemos combinar, por exemplo, a galeria de um site com o agendamento de outro.</p></details>
-   <details><summary>Como vejo a versão de celular?</summary><p>Os vídeos podem ser assistidos tanto no computador quanto no celular.</p></details>
+   <details><summary>Como vejo a versão de celular?</summary><p>As referências podem ser visualizadas no computador e no celular.</p></details>
    <details><summary>Posso receber pedidos pelo WhatsApp?</summary><p>Sim. Podemos configurar o botão para abrir uma conversa com a sua equipe e incluir o produto ou serviço que o cliente escolheu.</p></details>
    <details><summary>Preciso ter domínio e hospedagem?</summary><p>Se você já tem um endereço, informe no pedido de orçamento. Também ajudamos a escolher um domínio e a hospedagem. Combinamos esses custos antes da contratação.</p></details>
   </div>
@@ -169,7 +200,7 @@ button.cm-glow-active{filter:drop-shadow(0 0 6px rgba(237,8,16,.27))}
 <a class="cm-social" style="--social-color:#168e48" href="https://wa.me/5588997057623" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Continental MKT no WhatsApp" title="WhatsApp"><svg class="cm-social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.4 11.8a8.3 8.3 0 0 1-12.3 7.3L4 20l.9-4a8.3 8.3 0 1 1 15.5-4.2Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 8.1c.2-.3.4-.3.6-.3h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .5.3.5.7 1 1.1 1.4.5.5 1 .9 1.7 1.2.2.1.4.1.5-.1l.7-.8c.1-.2.3-.2.5-.1l1.5.7c.3.1.4.2.4.4s-.1 1-.5 1.3c-.4.4-1 .6-1.6.5-.6-.1-2.2-.6-3.9-2.2-1.3-1.2-2.2-2.7-2.4-3.5-.2-.8 0-1.5.6-2Z" fill="currentColor"/></svg><svg class="cm-social-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a class="cm-social" style="--social-color:#252529" href="https://github.com/continentalstudio01-a11y" target="_blank" rel="noopener noreferrer" aria-label="Ver o GitHub da Continental Studio" title="GitHub"><svg class="cm-social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.5v-1.9c-2.78.62-3.36-1.2-3.36-1.2-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .08 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.43.2 2.48.1 2.74.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.06.36.32.68.94.68 1.89v2.8c0 .28.18.6.69.5A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg><svg class="cm-social-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></footer>
-<dialog id="demo" class="ref-modal" aria-labelledby="reference-title"><div class="ref-header"><div><small>Referência em vídeo</small><h2 id="reference-title"></h2></div><button class="round close" aria-label="Fechar vídeo">✕</button></div><div class="ref-body"><video id="reference-video" controls playsinline preload="metadata"></video></div><div class="ref-actions"><button class="pill" id="similar">Quero um site inspirado neste estilo</button><p class="ref-note">Vídeo de referência de terceiros; apresentado para inspiração.</p></div></dialog>
+
 <dialog id="quote" aria-labelledby="qtitle"><button class="round close" aria-label="Fechar orçamento" data-icon="close"></button>
 <h2 id="qtitle">Pedir <em>orçamento.</em></h2>
 <form>
